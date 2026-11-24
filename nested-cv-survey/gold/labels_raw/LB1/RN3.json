@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/cv_vim.R:L241-L309", "R/utils.R:L456-L464", "R/est_predictiveness_cv.R:L76-L95"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/utils.R:L440-L449", "R/utils.R:L519-L521", "R/sp_vim.R:L168-L170"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights", "tune"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["R/utils.R:L440-L449", "R/sp_vim.R:L168-L170"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "cv_vim and sp_vim cross-fit the full and reduced regressions by running CV.SuperLearner with validRows set to the cross-fitting folds, and run_sl sets innerCvControl to V random folds (5 by default) for the SuperLearner inside each outer training set, so the inner folds are new splits. The default library (SL.glmnet, SL.xgboost, SL.mean) adds cv.glmnet tuning inside SL.glmnet. For r_squared/anova the reduced regression's outcome is an in-sample full-data SuperLearner fit (V=1), which is a second stage but not nested inside outer folds.",
+  "confidence": "high",
+  "routines": [
+    "R/cv_vim.R:L186-L702 - cross-fitted variable importance with sample splitting; CV.SuperLearner via run_sl",
+    "R/sp_vim.R:L89-L474 - cross-fitted Shapley VIM, same CV.SuperLearner pattern",
+    "R/utils.R:L413-L575 - run_sl: CV.SuperLearner with outer validRows and random innerCvControl (or own K-fold loop for a single learner)",
+    "R/est_predictiveness_cv.R - cross-fitted predictiveness estimates per fold",
+    "R/vim.R - non-cross-fitted VIM using user or SuperLearner fits (single level)"
+  ]
+}

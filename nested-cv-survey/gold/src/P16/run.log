@@ -1,0 +1,3 @@
+{'alpha': [0.1, 0.1, 10.0, 10.0, 10.0, 10.0, 0.1], 'test_error': 1.0003210613589804}
+outer fits: 7 time 0.0s
+P16: K=7 L=3 expected_inner_fits=21 observed_inner_fits=21 passed=True

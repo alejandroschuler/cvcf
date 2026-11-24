@@ -1,0 +1,37 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "analysis/five_fold_CV.R:L25",
+    "analysis/five_fold_CV.R:L32-L57",
+    "analysis/five_fold_CV.R:L64-L91",
+    "analysis/five_fold_CV.R:L95-L104"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "analysis/five_fold_CV.R:L70-L76"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator",
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "ensemble_weights"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "analysis/five_fold_CV.R:L70-L71",
+    "analysis/five_fold_CV.R:L74-L76"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "In the rfres loop, SuperLearner is fit inside each outer training set with cvControl validRows set to the positions of the other four outer folds, so the inner validation sets are the other outer folds. The outer loop cross-fits an AIPW effect and computes test AUC, which the script compares across min-linear, SuperLearner and GLM. Each outer fold refits its own SuperLearner and nothing is cached, so no inner fit is shared between outer folds.",
+  "confidence": "high",
+  "routines": [
+    "analysis/five_fold_CV.R:L32-L57: 5-fold CV of the min-linear logistic model (AUC), not nested",
+    "analysis/five_fold_CV.R:L64-L93: 5-fold cross-fitted AIPW and AUC with a SuperLearner outcome model whose validRows are the other outer folds",
+    "analysis/five_fold_CV.R:L95-L104: 5-fold CV of a GLM (AUC), not nested"
+  ]
+}

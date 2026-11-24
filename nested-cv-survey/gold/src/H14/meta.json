@@ -1,0 +1,25 @@
+{
+  "item_code": "H14",
+  "plant_files": [
+    "analysis/short_stacking_dml.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "no",
+    "q3": "na",
+    "q4": "na"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/short_stacking_dml.R:L5-L16"
+    ]
+  },
+  "harness": {
+    "K": null,
+    "L": null,
+    "expected_inner_fits": null,
+    "observed_inner_fits": null,
+    "passed": true
+  },
+  "notes": "One split gives cross-fitted base predictions; nnls weights fit once on all of them; no inner level. Harness only runs the routine."
+}

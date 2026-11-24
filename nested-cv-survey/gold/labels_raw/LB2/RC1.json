@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/tmle3_Update.R:L53-L61", "R/tmle3_Update.R:L394-L401", "R/LF_fit.R:L69-L73", "R/tmle3_Task.R:L238-L253", "tests/testthat/test-cv_tmle.R:L26-L41"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "tmle3 runs CV-TMLE by default (cvtmle = TRUE): the update uses predict_fold(task, \"validation\") from the user-passed sl3 learners, which the tests and vignette set to Lrnr_sl stacks of Lrnr_mean/Lrnr_glm_fast/Lrnr_xgboost (or plain non-CV learners, which fall back to full-data predictions). With sl3's Lrnr_sl the validation predictions come from the fold-specific stack fits on the task's own folds, and the metalearner is trained once on the CV predictions of all folds, so the only CV runs once over the full data and nothing is held out inside an outer training set. No library learner set in the repository runs its own CV (Lrnr_hal9001 appears only standalone in an if (FALSE) block).",
+  "confidence": "medium",
+  "routines": [
+    "R/tmle3_Update.R:L394-L401 update_fold = \"validation\" when cvtmle (CV-TMLE)",
+    "R/LF_fit.R:L48-L90 trains the sl3 learner on the regression task (task folds) and calls predict_fold",
+    "R/tmle3_Task.R:L238-L253, L321-L341 passes/subsets the task folds to sl3 regression tasks",
+    "R/Likelihood_cache.R: cache keyed by factor uuid, task uuid and fold_number (likelihood values, not inner fits)",
+    "tests/testthat/*.R and vignettes/framework.Rmd: Lrnr_sl (sl3 stack CV for metalearner weights) or plain learners"
+  ]
+}

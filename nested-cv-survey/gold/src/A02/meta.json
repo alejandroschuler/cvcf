@@ -1,0 +1,42 @@
+{
+  "item_code": "A02",
+  "plant_files": [
+    "scripts/run_trial_effect.py",
+    "src/effectkit/__init__.py",
+    "src/effectkit/crossfit.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "src/effectkit/crossfit.py:L37-L53"
+    ],
+    "q2": [
+      "src/effectkit/crossfit.py:L13-L25"
+    ],
+    "q3": [
+      "src/effectkit/crossfit.py:L17-L24"
+    ],
+    "q4": [
+      "src/effectkit/crossfit.py:L17-L24"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 60,
+    "observed_inner_fits": 60,
+    "passed": true
+  },
+  "notes": ""
+}

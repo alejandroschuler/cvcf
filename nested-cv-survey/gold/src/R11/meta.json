@@ -1,0 +1,41 @@
+{
+  "item_code": "R11",
+  "plant_files": [
+    "analysis/enet_mix_tuning.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "implicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/enet_mix_tuning.R:L20-L36"
+    ],
+    "q2": [
+      "analysis/enet_mix_tuning.R:L22-L30"
+    ],
+    "q3": [
+      "analysis/enet_mix_tuning.R:L24-L27"
+    ],
+    "q4": [
+      "analysis/enet_mix_tuning.R:L17-L17",
+      "analysis/enet_mix_tuning.R:L26-L26"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

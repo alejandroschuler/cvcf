@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/backdoor-est-a.R:L150-L157", "R/frontdoor-est-a.R:L248-L255", "R/frontdoor-est-a.R:L1049"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/backdoor-est-a.R:L154", "R/backdoor-est-a.R:L206", "R/frontdoor-est-a.R:L252", "R/frontdoor-est-a.R:L309"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["R/backdoor-est-a.R:L154", "R/frontdoor-est-a.R:L252"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "With the built-in option crossfit = TRUE, every nuisance fit (outcome regression, propensity score, Bayes density ratios, sequential regressions) is a CV.SuperLearner with V = K outer folds, and the fold-specific fits (AllSL) predict their own validation fold for the TMLE/one-step estimator. Each fold's SuperLearner runs its own default inner CV (innerCvControl not set) on that training set to fit the ensemble weights, so inner folds are a new split, and no fit is shared across outer folds. Without crossfit, SuperLearner is fit on the full data (single-level CV for weights).",
+  "confidence": "high",
+  "routines": [
+    "R/backdoor-est-a.R:L150-L214 CV.SuperLearner cross-fitting (crossfit = TRUE) or SuperLearner on full data for outcome and propensity models",
+    "R/frontdoor-est-a.R:L248-L317 same for outcome and propensity models in the front-door estimator",
+    "R/frontdoor-est-a.R:L402-L882 CV.SuperLearner or SuperLearner for Bayes-rule density ratios of L and M",
+    "R/frontdoor-est-a.R:L1049 CV.SuperLearner for sequential regressions",
+    "R/frontdoor-est-a.R:L379 densratio on full data (not inside folds)"
+  ]
+}

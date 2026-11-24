@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["utils.py:L134-L140", "utils.py:L163-L197"],
+  "q2_nested": "yes",
+  "q2_evidence": ["utils.py:L142-L167"],
+  "q2a_outer": ["test_error", "compare_learners"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["utils.py:L143-L155", "utils.py:L164-L167"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["utils.py:L142-L159", "utils.py:L166"],
+  "notes": "utils.evaluate runs 20 repeats of stratified 5-fold CV of a hashing-based undersampling ensemble and, for outer fold v, picks n_iterations by the mean AUC on each other fold j of a model trained without folds v and j. pair_auc is lru_cache'd on the sorted pair (a, b) and returns the AUC on both left-out folds, so inner_auc(v, j) and inner_auc(j, v) use one fit (the cache is rebuilt in each repeat). run.py calls evaluate for five sampling methods on each dataset, which I read as a comparison of method variants.",
+  "confidence": "high",
+  "routines": [
+    "utils.py:L64-L203: repeated stratified 5-fold outer CV (accuracy, AUC); inner tuning of n_iterations on the other outer folds with an lru_cache keyed by the sorted pair of held-out folds",
+    "run.py:L154-L171: calls evaluate for each dataset and sampling method"
+  ]
+}

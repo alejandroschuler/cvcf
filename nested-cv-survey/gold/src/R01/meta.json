@@ -1,0 +1,40 @@
+{
+  "item_code": "R01",
+  "plant_files": [
+    "analysis/lasso_error_se.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error_variance"
+    ],
+    "q2b": [
+      "estimate_error"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/lasso_error_se.R:L18-L24"
+    ],
+    "q2": [
+      "analysis/lasso_error_se.R:L26-L37"
+    ],
+    "q3": [
+      "analysis/lasso_error_se.R:L27-L31"
+    ],
+    "q4": [
+      "analysis/lasso_error_se.R:L27-L36"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": 10,
+    "observed_inner_fits": 10,
+    "passed": true
+  },
+  "notes": ""
+}

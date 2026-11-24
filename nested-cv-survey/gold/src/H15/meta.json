@@ -1,0 +1,30 @@
+{
+  "item_code": "H15",
+  "plant_files": [
+    "notebooks/oof_stacking_models.ipynb"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "no",
+    "q2a": [],
+    "q2b": [],
+    "q3": "na",
+    "q4": "na"
+  },
+  "evidence": {
+    "q1": [
+      "notebooks/oof_stacking_models.ipynb:cell4"
+    ],
+    "q2": [],
+    "q3": [],
+    "q4": []
+  },
+  "harness": {
+    "K": null,
+    "L": null,
+    "expected_inner_fits": null,
+    "observed_inner_fits": null,
+    "passed": true
+  },
+  "notes": ""
+}

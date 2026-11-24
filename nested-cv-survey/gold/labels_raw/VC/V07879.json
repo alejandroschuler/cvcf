@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["random_forest.py:L164-L167", "random_forest.py:L179-L189"],
+  "q2_nested": "yes",
+  "q2_evidence": ["random_forest.py:L168-L186"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["random_forest.py:L171-L175", "random_forest.py:L181-L185"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["random_forest.py:L169-L176", "random_forest.py:L183"],
+  "notes": "random_forest.py runs StratifiedKFold outer CV of a random forest; for outer fold v it tunes max_depth by scoring, on each other fold j, a forest trained without folds v and j, then refits on all non-v folds and scores fold v. The pair fits are cached in pair_fits keyed by (frozenset({v, j}), depth), so the fit made for (v, j) is returned again for outer fold j. train.py uses a single chromosome-based train/valid/test split with checkpointing on the validation set, which is not CV, and cross_validate is imported but never called.",
+  "confidence": "high",
+  "routines": [
+    "random_forest.py:L161-L198: StratifiedKFold outer CV (AUC per class); inner depth tuning on the other outer folds with fits cached by frozenset of the two held-out folds",
+    "random_forest.py:L199-L228: repeated random forest fits on a fixed train/valid division (not CV)",
+    "train.py:L187-L413: single chromosome train/valid/test split for a CNN with best-validation checkpointing and an accuracy stop threshold (not CV)"
+  ]
+}

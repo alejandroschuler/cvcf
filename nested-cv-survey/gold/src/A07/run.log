@@ -1,0 +1,9 @@
+Tracing function "glmnet" in package "namespace:glmnet"
+[1] "glmnet"
+cv.glmnet calls: 5 
+glmnet() calls: 25 
+fold fits: 20 
+foldid sizes (outer-fold units): 100 
+ATE: 0.968 
+expected: 20 observed: 20 
+PASS

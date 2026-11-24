@@ -1,0 +1,36 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "model.py:L72-L83",
+    "hdb_price_model.ipynb:cell41"
+  ],
+  "q2_nested": "yes_default_holdout_only",
+  "q2_evidence": [
+    "model.py:L66",
+    "model.py:L71-L83",
+    "hdb_price_model.ipynb:cell23"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "model.py:L66",
+    "model.py:L76-L83"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "model.py runs 5-fold cross_validate on X_train (40,345 rows per the notebook), so each training fold has about 32,000 rows and the default HistGradientBoostingRegressor turns on early_stopping='auto' with its own 10% holdout inside fit. That default holdout is the only inner level; the CV scores pick the model with the lowest CV RMSE. The notebook uses GradientBoostingRegressor without early stopping, so its CV is single-level.",
+  "confidence": "high",
+  "routines": [
+    "model.py:L70-L99 evaluate: KFold(5) cross_validate of LinearRegression, RandomForest and default HistGradientBoostingRegressor pipelines on the training split, then fit on all training rows and score on test",
+    "model.py:L141 main: choose model with lowest CV RMSE",
+    "hdb_price_model.ipynb:cell41: KFold(5) cross_validate of LinearRegression, RandomForest and GradientBoostingRegressor (no inner level)"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/AIPW.R:L265-L357", "R/AIPW.R:L378-L383"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/AIPW.R:L191-L201", "R/AIPW.R:L302-L307", "R/AIPW.R:L340-L355"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/AIPW.R:L267-L269", "R/AIPW.R:L302-L307", "R/AIPW.R:L568-L578"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "AIPW$fit() cross-fits the outcome and propensity SuperLearners over k_split folds; for k_split >= 3 it passes SuperLearner cvControl V=k_split-1 with validRows from .new_cv_index, which marks each other outer fold (in the concatenated training rows) as one inner validation set, so the inner folds are aligned. Each outer fold calls SuperLearner afresh and no inner fit is shared across outer folds. stratified_fit(), k_split=2 and the sl3 path pass no validRows, so there SuperLearner or sl3 draws new inner folds (not aligned); the learner libraries are user-supplied.",
+  "confidence": "high",
+  "routines": [
+    "R/AIPW.R AIPW$fit: k_split-fold cross-fitting of outcome and propensity SuperLearner/sl3 fits for AIPW ATE/RR/OR; inner SuperLearner CV with validRows aligned to the other outer folds when k_split >= 3",
+    "R/AIPW.R AIPW$stratified_fit: same cross-fitting with outcome fits by treatment arm; SuperLearner default inner CV (new folds)",
+    "R/Repeated.R Repeated$repfit: repeats fit() or stratified_fit() num_reps times with new splits and takes median estimates",
+    "R/AIPW_tmle.R: reads influence functions from an external tmle/tmle3 fit (no own CV)"
+  ]
+}

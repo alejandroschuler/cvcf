@@ -1,0 +1,21 @@
+{
+  "q1_cv": "no",
+  "q1_evidence": [],
+  "q2_nested": "na",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "RSiena stochastic-approximation estimation of network models (phase 2/3), score tests, simulated-moment goodness-of-fit and an AIC/BIC-type penalized criterion (modelSelection.R) for model choice. No data splitting or CV anywhere.",
+  "confidence": "high",
+  "routines": [
+    "phase2.R, phase3.R: RSiena estimation by forward simulation (no CV)",
+    "modelSelection.R:L14-L38 penalized criterion with AIC/BIC penalties (not CV)",
+    "gof.R, scoreTests.R: simulation-based GOF and score tests (not CV)"
+  ]
+}

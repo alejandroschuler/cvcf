@@ -1,0 +1,3 @@
+0.6891994802606621
+{'Ridge': 10, 'KNeighborsRegressor': 10, 'DecisionTreeRegressor': 10} time 0.0s
+P04: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

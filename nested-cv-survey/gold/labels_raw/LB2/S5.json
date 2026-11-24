@@ -1,0 +1,24 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["performance-experiment/functions/create-ncv-objects.R:L26-L37", "performance-experiment/functions/outer-cv.R:L39-L50", "duration-experiment/raschka/nested-cv-py-raschka.py:L205-L215"],
+  "q2_nested": "yes",
+  "q2_evidence": ["performance-experiment/functions/create-ncv-objects.R:L28-L36", "performance-experiment/functions/inner-tune.R:L52-L64", "duration-experiment/raschka/nested-cv-py-raschka.py:L169-L191", "duration-experiment/raschka/nested-cv-mlr3-raschka.R:L85-L89", "duration-experiment/raschka/nested-cv-mlr3-raschka.R:L156-L167", "duration-experiment/kuhn-johnson/nested-cv-h2o-kj.R:L182-L213"],
+  "q2a_outer": ["test_error", "compare_learners"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["performance-experiment/functions/create-ncv-objects.R:L28-L36", "duration-experiment/raschka/nested-cv-py-raschka.py:L169", "duration-experiment/raschka/nested-cv-mlr3-raschka.R:L86"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "All routines run nested CV to tune glmnet/RF hyperparameters in an inner loop and estimate error and choose the algorithm on the outer folds (Kuhn-Johnson: 10-fold outer with 25 inner bootstraps; Raschka: 5-fold outer with 2-fold inner), in rsample, mlr3 AutoTuner, sklearn RandomizedSearchCV and h2o. Inner resamples are drawn anew inside each outer analysis set (rsample::nested_cv inside=, KFold(2, random_state=1) refit per outer fold, rsmp cv in AutoTuner). drake caches whole run_ncv targets per data set and repeat, not inner fits, so no inner fit serves two outer folds.",
+  "confidence": "high",
+  "routines": [
+    "performance-experiment/functions/create-ncv-objects.R: rsample::nested_cv with outer vfold_cv and inner bootstraps (kj) or vfold_cv(v = 2) (raschka)",
+    "performance-experiment/functions/inner-tune.R: grid tuning over inner resamples of each outer fold",
+    "performance-experiment/functions/outer-cv.R: outer-fold error with inner-chosen hyperparameters, algorithm choice, extra 2-fold tuning on full training set (raschka)",
+    "performance-experiment/*/plan-*.R: drake plans calling run_ncv per sample size and repeat",
+    "duration-experiment/kuhn-johnson/nested-cv-{parsnip,ranger,sklearn,h2o,tune}-kj.R: same nested CV with different fitting back ends (h2o.grid with validation_frame = inner assessment set)",
+    "duration-experiment/raschka/nested-cv-{kj,retic,py,mlr3}-raschka.R/.py: 5-fold outer, 2-fold inner nested CV via rsample, reticulate sklearn, sklearn RandomizedSearchCV, mlr3 AutoTuner + resample"
+  ]
+}

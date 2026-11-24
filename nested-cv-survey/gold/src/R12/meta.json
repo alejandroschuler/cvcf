@@ -1,0 +1,42 @@
+{
+  "item_code": "R12",
+  "plant_files": [
+    "R/block_riskdiff.R",
+    "analysis/risk_difference_blocks.Rmd"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "implicit"
+  },
+  "evidence": {
+    "q1": [
+      "R/block_riskdiff.R:L32-L46"
+    ],
+    "q2": [
+      "R/block_riskdiff.R:L33-L40"
+    ],
+    "q3": [
+      "R/block_riskdiff.R:L34-L38"
+    ],
+    "q4": [
+      "R/block_riskdiff.R:L28-L28",
+      "R/block_riskdiff.R:L36-L36"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

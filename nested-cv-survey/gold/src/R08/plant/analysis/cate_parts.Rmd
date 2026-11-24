@@ -1,0 +1,27 @@
+---
+title: "Heterogeneous effects with nested cross-fitting"
+output: html_document
+---
+
+```{r setup}
+source("../R/dr_parts.R")
+```
+
+## Simulated trial
+
+```{r simulate}
+set.seed(12)
+n <- 1000
+x <- matrix(rnorm(n * 6), n, 6, dimnames = list(NULL, paste0("x", 1:6)))
+a <- rbinom(n, 1, plogis(0.5 * x[, 1]))
+tau <- 1 + 0.8 * x[, 2]
+y <- as.numeric(x[, 1] + 0.5 * x[, 3] + a * tau + rnorm(n))
+```
+
+## Estimates
+
+```{r estimate}
+fit <- dr_learner_nested(x, y, a, K = 5)
+c(ate = fit$ate, truth = mean(tau))
+cor(fit$tau, tau)
+```

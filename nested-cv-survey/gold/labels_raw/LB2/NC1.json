@@ -1,0 +1,20 @@
+{
+  "q1_cv": "no",
+  "q1_evidence": [],
+  "q2_nested": "na",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "AGA (attribute-guided augmentation) trains encoder-decoder networks phi on interval-specific data files and applies them; there is no data splitting into folds and no CV call.",
+  "confidence": "high",
+  "routines": [
+    "AGA/AGA_train_phi.py: pre-training and interval-specific training of phi (no CV)",
+    "AGA/AGA.py: applies trained models to features (no CV)"
+  ]
+}

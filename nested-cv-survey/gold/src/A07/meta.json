@@ -1,0 +1,40 @@
+{
+  "item_code": "A07",
+  "plant_files": [
+    "analysis/trial_adjusted_ate.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/trial_adjusted_ate.R:L7-L20"
+    ],
+    "q2": [
+      "analysis/trial_adjusted_ate.R:L11-L12"
+    ],
+    "q3": [
+      "analysis/trial_adjusted_ate.R:L9-L12"
+    ],
+    "q4": [
+      "analysis/trial_adjusted_ate.R:L7-L12"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": 20,
+    "observed_inner_fits": 20,
+    "passed": true
+  },
+  "notes": "foldid = outer ids of training rows renumbered 1..K-1. Fold fits counted as glmnet() calls minus cv.glmnet calls (25-5=20); foldid size 100 per call."
+}

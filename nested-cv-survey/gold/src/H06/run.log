@@ -1,0 +1,5 @@
+estimate       se 
+   1.005    0.103 
+fits in total (inner + final): 65 
+expected inner: 60 observed: 60 
+PASS

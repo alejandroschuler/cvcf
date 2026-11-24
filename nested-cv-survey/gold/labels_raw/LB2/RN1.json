@@ -1,0 +1,26 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["doubleml/utils/resampling.py:L5-L25", "doubleml/utils/_estimation.py:L49-L187"],
+  "q2_nested": "yes",
+  "q2_evidence": ["doubleml/double_ml.py:L897-L928", "doubleml/utils/_estimation.py:L234-L267", "doubleml/plm/plr.py:L304-L330", "doubleml/utils/resampling.py:L52-L75", "doubleml/plm/lplr.py:L228-L236", "doubleml/plm/lplr.py:L314-L341", "doubleml/irm/pq.py:L340-L397", "doubleml/irm/ssm.py:L344-L373"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["tune", "second_stage_nuisance"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["doubleml/utils/_estimation.py:L249-L251", "doubleml/utils/resampling.py:L58-L72", "doubleml/irm/pq.py:L345-L351", "doubleml/irm/ssm.py:L349-L351"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "DoubleML cross-fits nuisances for DML estimators; tune(tune_on_folds=True) runs GridSearchCV/RandomizedSearchCV with a fresh KFold(n_folds_tune, shuffle) inside each cross-fitting training set (tune_on_folds=False and the Optuna tune_ml_models tune once on the full data). Built-in nested sample splitting makes new inner splits of each outer training set: DoubleMLLPLR double resampling (RepeatedKFold on train indices) gives inner cross-fitted M and a for a preliminary beta and the fold-specific target logit(M) of ml_t; PQ/LPQ/CVAR split the training set in halves with an inner StratifiedKFold for a preliminary IPW quantile that defines the g target; SSM nonignorable fits pi on one half as a covariate for m and g. No inner fit or prediction is stored for or used by another outer fold.",
+  "confidence": "high",
+  "routines": [
+    "doubleml/utils/resampling.py DoubleMLResampling (RepeatedKFold outer folds) and DoubleMLDoubleResampling (inner RepeatedKFold on each outer train set)",
+    "doubleml/utils/_estimation.py:L49-L187 _dml_cv_predict cross-fitting; L190-L231 _double_dml_cv_predict inner cross-fitting within each outer fold",
+    "doubleml/double_ml.py:L751-L947 tune(): per-fold (_dml_tune GridSearchCV/RandomizedSearchCV with KFold) or full-sample tuning",
+    "doubleml/utils/_tune_optuna.py:L576+ tune_ml_models with Optuna and cross_val_score on the full data (single level)",
+    "doubleml/plm/lplr.py:L199-L341 double sample splitting for M, a, preliminary beta and ml_t target",
+    "doubleml/irm/pq.py:L338-L397, irm/lpq.py:L406-L463, irm/cvar.py:L276-L323 nested cross-fitting for preliminary IPW estimate",
+    "doubleml/irm/ssm.py:L344-L397 nonignorable SSM: inner half split for preliminary selection propensity",
+    "doubleml/utils/propensity_score_processing.py:L211-L236 optional cross_val_predict isotonic calibration on outer folds (single level)"
+  ]
+}

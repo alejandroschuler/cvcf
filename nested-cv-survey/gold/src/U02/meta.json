@@ -1,0 +1,40 @@
+{
+  "item_code": "U02",
+  "plant_files": [
+    "analysis/readmission_boosting.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "no",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/readmission_boosting.R:L20-L37"
+    ],
+    "q2": [
+      "analysis/readmission_boosting.R:L24-L32"
+    ],
+    "q3": [
+      "analysis/readmission_boosting.R:L23-L25"
+    ],
+    "q4": [
+      "analysis/readmission_boosting.R:L20-L37"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": 5,
+    "observed_inner_fits": 5,
+    "passed": true
+  },
+  "notes": "Random 20% holdout drawn with sample() inside each outer training set."
+}

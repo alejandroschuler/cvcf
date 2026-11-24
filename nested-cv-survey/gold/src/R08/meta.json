@@ -1,0 +1,41 @@
+{
+  "item_code": "R08",
+  "plant_files": [
+    "R/dr_parts.R",
+    "analysis/cate_parts.Rmd"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "second_stage_nuisance"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "R/dr_parts.R:L43-L60"
+    ],
+    "q2": [
+      "R/dr_parts.R:L29-L40"
+    ],
+    "q3": [
+      "R/dr_parts.R:L45-L48"
+    ],
+    "q4": [
+      "R/dr_parts.R:L26-L40"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": "3 nuisances (mu0, mu1, pi); 10 fits each, 30 in total"
+}

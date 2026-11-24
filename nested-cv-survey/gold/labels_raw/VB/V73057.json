@@ -1,0 +1,34 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "npmr/R/cv.npmr.R:L12",
+    "npmr/R/cv.npmr.R:L46-L55"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "npmr/R/cv.npmr.R:L35-L51"
+  ],
+  "q2a_outer": [
+    "test_error"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "npmr/R/cv.npmr.R:L40",
+    "npmr/R/cv.npmr.R:L49"
+  ],
+  "q4_reuse": "explicit",
+  "q4_evidence": [
+    "npmr/R/cv.npmr.R:L25",
+    "npmr/R/cv.npmr.R:L35-L44"
+  ],
+  "notes": "pair.error fits npmr without folds lo and hi and stores the held-out loss on both folds in an environment keyed by paste(lo, hi, l), so the fit serves both outer folds. Each outer fold chooses lambda from the mean inner loss over the other folds and reports a test loss; the final lambda.min comes from the summed inner errors.",
+  "confidence": "high",
+  "routines": [
+    "npmr/R/cv.npmr.R:L12-L68: nested K-fold CV for nuclear-norm penalized multinomial regression; inner pair cache keyed by sorted fold pair and lambda index"
+  ]
+}

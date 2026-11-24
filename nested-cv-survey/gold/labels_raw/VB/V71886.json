@@ -1,0 +1,31 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/cv.roclearn.R:L260-L309",
+    "R/cv.kroclearn.R:L248-L325"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/cv.kroclearn.R:L302-L321"
+  ],
+  "q2a_outer": [
+    "test_error"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "R/cv.kroclearn.R:L305-L310"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "cv.kroclearn builds, for each outer fold, an mlr3 rsmp('custom') resampling whose test sets are the other outer folds and tunes lambda with an AutoTuner, then scores AUC on the outer fold. Each AutoTuner refits its own inner models and there is no cache, so no inner fit is shared between outer folds. cv.roclearn is a plain rsample vfold_cv over lambda with no inner level.",
+  "confidence": "high",
+  "routines": [
+    "R/cv.roclearn.R:L260-L338: plain stratified K-fold CV over lambda for linear roclearn",
+    "R/cv.kroclearn.R:L248-L334: nested CV for kernel roclearn; mlr3 AutoTuner with custom inner splits equal to the other outer folds; outer AUC"
+  ]
+}

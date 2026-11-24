@@ -1,0 +1,32 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "piex/scoring.py:L41-L87"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "piex/scoring.py:L63-L72"
+  ],
+  "q2a_outer": [
+    "test_error"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "piex/scoring.py:L49-L51",
+    "piex/scoring.py:L66-L68"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [
+    "piex/scoring.py:L66-L70"
+  ],
+  "notes": "pipeline_score runs K-fold CV and, for each outer fold, chooses the number of boosting stages on the next fold in a ring ((fold+1) mod K) with a booster trained outside both folds. Each ring pair serves one outer fold only and the booster is fitted fresh each time, so there is no reuse. The routine ignores pipeline_dict and fits sklearn gradient boosting; the notebooks only read stored cv_score values or call this routine.",
+  "confidence": "high",
+  "routines": [
+    "piex/scoring.py pipeline_score (via pipeline_dataset_score, score_pipeline and PipelineExplorer.score_pipeline/score_template): K-fold CV with an inner early-stopping holdout equal to the next outer fold."
+  ]
+}

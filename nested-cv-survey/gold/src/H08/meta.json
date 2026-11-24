@@ -1,0 +1,40 @@
+{
+  "item_code": "H08",
+  "plant_files": [
+    "analysis/dml_lasso_effect.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "no",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/dml_lasso_effect.R:L13-L20"
+    ],
+    "q2": [
+      "analysis/dml_lasso_effect.R:L16-L17"
+    ],
+    "q3": [
+      "analysis/dml_lasso_effect.R:L16-L17"
+    ],
+    "q4": [
+      "analysis/dml_lasso_effect.R:L7-L8"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": null,
+    "observed_inner_fits": null,
+    "passed": true
+  },
+  "notes": "cv.glmnet with default random folds (nfolds = 5). Warm starts along the lambda path happen inside one outer fold only. Harness only runs the routine."
+}

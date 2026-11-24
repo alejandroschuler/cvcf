@@ -1,0 +1,40 @@
+{
+  "item_code": "P04",
+  "plant_files": [
+    "analysis/stacked_error.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "ensemble_weights"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/stacked_error.py:L41-L55"
+    ],
+    "q2": [
+      "analysis/stacked_error.py:L48-L49"
+    ],
+    "q3": [
+      "analysis/stacked_error.py:L32-L32"
+    ],
+    "q4": [
+      "analysis/stacked_error.py:L28-L38"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

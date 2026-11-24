@@ -1,0 +1,39 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "miscellaneous/functions/dml.py:L113-L137",
+    "notebooks/att_dml.ipynb:cell29",
+    "miscellaneous/itt_highdimensional.ipynb:cell11"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "notebooks/att_dml.ipynb:cell27",
+    "miscellaneous/functions/dml.py:L119-L130"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "notebooks/att_dml.ipynb:cell27",
+    "miscellaneous/functions/dml.py:L113"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "dml_single_treatment cross-fits E[Y|X] and E[D|X] with cross_val_predict over KFold(5) for a partialling-out DML estimate, and run_dml_grid/select_best_learners pick the learner pair with the lowest cross-fitted RMSE. The learners passed in (att_dml.ipynb cell27) include LogisticRegressionCV(cv=KFold(5, shuffle, seed 123)), GradientBoostingClassifier(n_iter_no_change=5) and MLPRegressor(early_stopping=True, validation_fraction=0.2), each of which makes its own CV or holdout inside every cross-fitting training set; the inner KFold reuses the seed but is drawn on the training rows, so it is not aligned. Other routines (DoubleMLPLR with random forests, LassoCV partialling out on the full sample, a 70/30 split with cv.glmnet, grf instrumental_forest) add no nesting.",
+  "confidence": "high",
+  "routines": [
+    "miscellaneous/functions/dml.py dml_single_treatment: 5-fold cross-fitting (cross_val_predict) for PLR DML",
+    "miscellaneous/functions/dml.py run_dml_grid + select_best_learners: learner comparison by cross-fitted RMSE",
+    "notebooks/att_dml.ipynb cell27: LogisticRegressionCV, GBM n_iter_no_change and MLP early stopping inside each training fold",
+    "miscellaneous/itt_highdimensional.ipynb cell11: DoubleMLPLR 5-fold cross-fitting with random forests",
+    "miscellaneous/itt_highdimensional.ipynb cell7: LassoCV double-lasso residualisation on the full sample",
+    "notebooks/heterogeneity_notebook.qmd: 70/30 split with cv.glmnet on the training part (not nested in CV)"
+  ]
+}

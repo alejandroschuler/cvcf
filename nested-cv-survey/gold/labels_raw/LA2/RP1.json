@@ -1,0 +1,39 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/core.R:L34-L66",
+    "R/core.R:L208-L213"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/core.R:L187-L222",
+    "R/core.R:L108-L174"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "test_error_variance"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "estimate_error"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "R/core.R:L188-L190",
+    "R/core.R:L196-L204",
+    "R/core.R:L214-L219"
+  ],
+  "q4_reuse": "explicit",
+  "q4_evidence": [
+    "R/core.R:L196-L204",
+    "R/core.R:L214-L219"
+  ],
+  "notes": "nested_cv_helper draws one fold vector, fits one model per unordered pair (f1<f2) with both folds held out and records its loss on f1 and on f2; for outer fold f1 the inner errors are ho_errors[f2,f1] over all other folds f2, so the pair fit serves both outer folds f1 and f2. The inner errors estimate the MSE of the CV error used to inflate the CI (sd_infl) and also give the point estimate and bias correction. naive_cv is plain K-fold CV; boot632 is a bootstrap (not CV); vignette fitters use glmnet at a fixed lambda path, so no further tuning.",
+  "confidence": "high",
+  "routines": [
+    "R/core.R naive_cv: standard K-fold CV estimate of prediction error with naive CI",
+    "R/core.R nested_cv + nested_cv_helper: nested CV over fold pairs (Bates-Hastie-Tibshirani) for a CI on prediction error, repeated reps times",
+    "R/632.R boot632: .632 bootstrap error estimate (not CV)"
+  ]
+}

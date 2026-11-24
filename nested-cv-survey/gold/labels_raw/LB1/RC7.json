@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/helpers_IVDML.R:L105-L173", "R/NuisanceML.R:L76-L87"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "Hyperparameters are tuned once on the full data before cross-fitting (xgb.cv with early stopping on its own folds, or ranger OOB error; gam uses REML/GCV), and the K_dml cross-fitting folds then refit with these fixed parameters, so there is no inner level inside the cross-fitting training sets. xgb.train inside the folds uses a fixed nrounds without early stopping.",
+  "confidence": "high",
+  "routines": [
+    "R/helpers_IVDML.R:L105-L173 - K_dml-fold cross-fitting of nuisance residuals for the IV-DML estimator (repeated S_split times, R/fit_IVDML.R:L88-L90)",
+    "R/NuisanceML.R:L58-L98 - xgb.cv grid tuning with early stopping on the full data (single level)",
+    "R/NuisanceML.R:L118-L169 - ranger tuning by OOB error (not CV)"
+  ]
+}

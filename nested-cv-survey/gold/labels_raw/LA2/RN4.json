@@ -1,0 +1,37 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/tmle.R:L1197-L1202",
+    "R/tmle.R:L1212-L1225",
+    "R/tmle.R:L1271-L1298",
+    "R/tmle.R:L1703"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/tmle.R:L1275-L1297",
+    "R/tmle.R:L1703",
+    "R/tmle.R:L1710"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "R/tmle.R:L1286-L1290"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "With cvQinit=TRUE (default) the initial Q for TMLE is cross-validated over V.Q folds; inside each training set the code calls SuperLearner on the kept learners with cvControl=list(V=V), so SuperLearner draws its own new folds, and the default Q library includes SL.glmnet, whose cv.glmnet picks lambda on new folds inside each training set. Under the default ensemble option the inner SuperLearner weights are discarded and the full-data SL.coef is used (with discreteSL a single pre-chosen learner is refit), so the inner level that matters is the learners' own tuning (cv.glmnet). The learner choice and weights come from a full-data SuperLearner fit before the outer loop, and g is fit by SuperLearner on the full data without cross-fitting.",
+  "confidence": "medium",
+  "routines": [
+    "R/tmle.R estimateQ: V-fold cross-validated initial Q (cvQinit), glm or SuperLearner refit per training set",
+    "R/tmle.R estimateQ: inner SuperLearner (cvControl V) and SL.glmnet cv.glmnet inside each training set",
+    "R/tmle.R estimateQ/estimateG: full-data SuperLearner for Q learner selection/weights and for g (not nested)",
+    "R/tmle.R .prescreenW.g: cv.glmnet covariate screening on the full data (not nested)"
+  ]
+}

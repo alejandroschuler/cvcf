@@ -1,0 +1,41 @@
+{
+  "item_code": "R02",
+  "plant_files": [
+    "R/block_selection.R",
+    "scripts/run_block_selection.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "R/block_selection.R:L40-L48"
+    ],
+    "q2": [
+      "R/block_selection.R:L29-L38"
+    ],
+    "q3": [
+      "R/block_selection.R:L30-L36"
+    ],
+    "q4": [
+      "R/block_selection.R:L26-L36"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": 10,
+    "observed_inner_fits": 10,
+    "passed": true
+  },
+  "notes": ""
+}

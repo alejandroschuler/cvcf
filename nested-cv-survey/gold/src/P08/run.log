@@ -1,0 +1,4 @@
+ATE 0.948 (se 0.096)
+corr with true effect: 0.965
+{'GradientBoostingRegressor': 10, 'LogisticRegression': 10} time 0.2s
+P08: K=5 L=1 expected_inner_fits=10 observed_inner_fits=10 passed=True

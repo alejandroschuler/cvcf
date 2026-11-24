@@ -1,0 +1,3 @@
+{'cv_error': np.float64(1.12445510680055), 'inner_error': np.float64(1.129614026535489), 'mse_of_estimate': np.float64(0.017043728368534423), 'ci': (np.float64(0.8685739099521652), np.float64(1.3803363036489347))}
+outer fits: 5 time 0.0s
+P01: K=5 L=1 expected_inner_fits=10 observed_inner_fits=10 passed=True

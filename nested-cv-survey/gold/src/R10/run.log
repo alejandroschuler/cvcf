@@ -1,0 +1,4 @@
+outer fits: 15  inner fits: 30  expected: 30 
+     ate       se 
+0.963245 0.110261 
+PASS

@@ -1,0 +1,40 @@
+{
+  "item_code": "A04",
+  "plant_files": [
+    "analysis/boosting_ring_stop.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/boosting_ring_stop.py:L16-L37"
+    ],
+    "q2": [
+      "analysis/boosting_ring_stop.py:L18-L28"
+    ],
+    "q3": [
+      "analysis/boosting_ring_stop.py:L18-L20"
+    ],
+    "q4": [
+      "analysis/boosting_ring_stop.py:L18-L24"
+    ]
+  },
+  "harness": {
+    "K": 6,
+    "L": 1,
+    "expected_inner_fits": 6,
+    "observed_inner_fits": 6,
+    "passed": true
+  },
+  "notes": ""
+}

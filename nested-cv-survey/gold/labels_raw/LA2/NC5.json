@@ -1,0 +1,17 @@
+{
+  "q1_cv": "no",
+  "q1_evidence": [],
+  "q2_nested": "na",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "RSiena stochastic actor-oriented model estimation, score tests, goodness of fit and an AIC/BIC-type model selection criterion (modelSelection.R) computed from simulated statistics. No data splitting or resampling into folds.",
+  "confidence": "high",
+  "routines": []
+}

@@ -1,0 +1,26 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "Porto Seguro's Safe Driver Prediction/XGBoost_CV_(LB_284).ipynb:cell16",
+    "Home_credit_default_risk/Stacking.ipynb:cell16",
+    "Titanic/Titanic_Top4__with_ensemble_modeling.ipynb:cell120"
+  ],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "Three Kaggle notebooks: 5-fold StratifiedKFold XGBoost CV whose optional early stopping (OPTIMIZE_ROUNDS, False by default) uses the outer validation fold itself as eval_set; 3-fold out-of-fold stacking of XGBoost/ExtraTrees/RF/CatBoost with a logistic meta-model fit on all OOF predictions (no outer CV); and Titanic cross_val_score model comparison plus GridSearchCV tuning on the full training set with a soft-voting ensemble. No CV or holdout is run inside the training set of another CV, so nothing is nested (CatBoost od_type has no eval_set, so no holdout).",
+  "confidence": "high",
+  "routines": [
+    "Porto Seguro .../XGBoost_CV_(LB_284).ipynb cell16: 5-fold StratifiedKFold CV with in-fold target encoding (early stopping on the validation fold if OPTIMIZE_ROUNDS)",
+    "Home_credit_default_risk/Stacking.ipynb cell16: 3-fold OOF predictions for stacking, logistic meta-model on full OOF",
+    "Titanic/...ipynb cell120: 10-fold cross_val_score comparison of 10 classifiers",
+    "Titanic/...ipynb cell122-cell131: GridSearchCV tuning on the full training set; cell127 learning_curve CV of tuned models"
+  ]
+}

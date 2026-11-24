@@ -1,0 +1,22 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/crosspred.R:L141-L235", "R/ddml_plm.R:L164-L190", "R/crossval.R:L61-L109"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/crosspred.R:L147-L154", "R/crosspred.R:L213-L220", "R/ensemble.R:L129-L141", "R/ml_wrappers.R:L35-L40"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights", "tune"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["R/subsample_functions.R:L128-L135", "R/subsample_functions.R:L72-L83", "R/crosspred.R:L147-L154", "R/subsample_functions.R:L193-L200"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "The ddml estimators cross-fit the conditional expectation functions with crosspred; in each cross-fitting fold, ensemble() runs crossval on the training rows with cv_subsamples drawn by generate_subsamples inside that training set to fit stacking weights (nnls, nnls1, ols, singlebest), so the inner folds are a new split and each outer fold refits everything. Users can pass their own cv_subsamples_list, and shortstacking (an option) computes the weights from the outer cross-fitted predictions without an inner level. mdl_glmnet defaults to cv.glmnet, which adds an inner lambda CV for that learner.",
+  "confidence": "high",
+  "routines": [
+    "R/crosspred.R crosspred: sample_folds cross-fitting of a learner or stacking ensemble; out-of-fold predictions used by ddml_plm/pliv/fpliv/ate/att/late",
+    "R/ensemble.R + R/crossval.R: cv_folds CV inside each cross-fitting training set to estimate stacking weights or pick the single best learner",
+    "R/shortstacking.R: stacking weights from the outer cross-fitted predictions (not nested)",
+    "R/ml_wrappers.R mdl_glmnet: cv.glmnet lambda CV by default"
+  ]
+}

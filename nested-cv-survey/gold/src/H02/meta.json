@@ -1,0 +1,41 @@
+{
+  "item_code": "H02",
+  "plant_files": [
+    "analysis/aipw_ridge_cache.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/aipw_ridge_cache.R:L12-L36"
+    ],
+    "q2": [
+      "analysis/aipw_ridge_cache.R:L16-L27"
+    ],
+    "q3": [
+      "analysis/aipw_ridge_cache.R:L16-L18"
+    ],
+    "q4": [
+      "analysis/aipw_ridge_cache.R:L9",
+      "analysis/aipw_ridge_cache.R:L20-L23"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 60,
+    "observed_inner_fits": 60,
+    "passed": true
+  },
+  "notes": "Cache key paste(v, j, lam) is ordered and starts with the outer fold v, so it never hits across outer folds. Counted in fit_fun; 5 final refits excluded."
+}

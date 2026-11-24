@@ -1,0 +1,5 @@
+     rmse    se_mse 
+1.1523769 0.0946889 
+inner fits: 60  final refits: 5 
+expected: 60 observed: 60 
+PASS

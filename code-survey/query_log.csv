@@ -1,0 +1,86 @@
+query_id,source,kind,query,time_utc,total_count,retrieved,incomplete_results,truncated,errors,notes
+A1,CRAN,package-db,"tools::CRAN_package_db(); regex on Title+Description (protocol 5, A1)",2026-10-29,25614,105,False,False,,"105 regex hits out of 25,614 packages"
+A2a,PyPI,web-search,https://pypi.org/search/?q=... (8 terms),2026-10-29,,0,,,HTTP 200 but 'Client Challenge' page (JavaScript required); no results readable,Blocked; per protocol A2b only
+A2b,PyPI,simple-index,https://pypi.org/simple/ names matching dml|doubleml|crossfit|cross-fit|tmle|aipw|causal|debias|orthogonal|doubly|drlearner|dr-learner; then JSON metadata regex,2026-10-29,926701,511,False,False,15 names returned HTTP 404 for JSON metadata,511 name hits; 44 pass the description regex
+A3,seed list,seed,22 packages fixed in protocol,2026-10-29,22,22,False,False,,seeds already in A1/A2 were not duplicated
+B1-01,GitHub,code,"""cross fitting"" language:R",2026-10-29T23:44:19+00:00,191,200,False,False,,
+B1-02,GitHub,code,"""cross fitting"" language:Python",2026-10-29T23:44:35+00:00,3240,1000,False,True,,
+B1-02s1,GitHub,code,"""cross fitting"" language:Python size:<3000",2026-10-29T23:45:55+00:00,16,16,False,False,,size-split part
+B1-02s2,GitHub,code,"""cross fitting"" language:Python size:3000..10000",2026-10-29T23:46:02+00:00,160,200,False,False,,size-split part
+B1-02s3,GitHub,code,"""cross fitting"" language:Python size:10000..30000",2026-10-29T23:46:19+00:00,3048,1000,False,True,,size-split part
+B1-02s4,GitHub,code,"""cross fitting"" language:Python size:>30000",2026-10-29T23:47:37+00:00,66,66,False,False,,size-split part
+B1-03,GitHub,code,"""cross fitting"" language:""Jupyter Notebook""",2026-10-29T23:47:46+00:00,255,254,False,True,,
+B1-04,GitHub,code,"""cross fitting"" language:RMarkdown",2026-10-29T23:48:10+00:00,39,39,False,False,,
+B1-05,GitHub,code,cross_fitting language:R,2026-10-29T23:48:17+00:00,211,268,False,False,,
+B1-06,GitHub,code,cross_fitting language:Python,2026-10-29T23:48:44+00:00,599,582,False,True,,
+B1-07,GitHub,code,"cross_fitting language:""Jupyter Notebook""",2026-10-29T23:49:32+00:00,32,32,False,False,,
+B1-08,GitHub,code,cross_fitting language:RMarkdown,2026-10-29T23:49:40+00:00,51,51,False,False,,
+B1-09,GitHub,code,crossfitting language:R,2026-10-29T23:49:48+00:00,122,133,False,False,,
+B1-10,GitHub,code,crossfitting language:Python,2026-10-29T23:50:05+00:00,224,238,False,False,,
+B1-11,GitHub,code,"crossfitting language:""Jupyter Notebook""",2026-10-29T23:50:29+00:00,61,61,False,False,,
+B1-12,GitHub,code,crossfitting language:RMarkdown,2026-10-29T23:50:37+00:00,22,22,False,False,,
+B1-13,GitHub,code,"""cross fit"" language:R",2026-10-29T23:50:45+00:00,582,600,False,False,,
+B1-14,GitHub,code,"""cross fit"" language:Python",2026-10-29T23:51:34+00:00,7584,1000,False,True,,
+B1-14s1,GitHub,code,"""cross fit"" language:Python size:<3000",2026-10-29T23:52:54+00:00,121,130,False,False,,size-split part
+B1-14s2,GitHub,code,"""cross fit"" language:Python size:3000..10000",2026-10-29T23:53:11+00:00,623,602,False,True,,size-split part
+B1-14s3,GitHub,code,"""cross fit"" language:Python size:10000..30000",2026-10-29T23:54:06+00:00,3840,1000,False,True,,size-split part
+B1-14s4,GitHub,code,"""cross fit"" language:Python size:>30000",2026-10-29T23:55:26+00:00,3412,1000,False,True,,size-split part
+B1-15,GitHub,code,"""cross fit"" language:""Jupyter Notebook""",2026-10-29T23:56:51+00:00,444,449,False,False,,
+B1-16,GitHub,code,"""cross fit"" language:RMarkdown",2026-10-29T23:57:32+00:00,436,449,False,False,,
+B1-17,GitHub,code,cross_fit language:R,2026-10-29T23:58:12+00:00,731,789,False,False,,
+B1-18,GitHub,code,cross_fit language:Python,2026-10-29T23:59:18+00:00,6032,1000,False,True,,
+B1-18s1,GitHub,code,cross_fit language:Python size:<3000,2026-10-30T00:00:44+00:00,323,362,False,False,,size-split part
+B1-18s2,GitHub,code,cross_fit language:Python size:3000..10000,2026-10-30T00:01:20+00:00,1624,1000,False,True,,size-split part
+B1-18s3,GitHub,code,cross_fit language:Python size:10000..30000,2026-10-30T00:02:44+00:00,2644,1000,False,True,,size-split part
+B1-18s4,GitHub,code,cross_fit language:Python size:>30000,2026-10-30T00:04:07+00:00,1374,1000,False,True,,size-split part
+B1-19,GitHub,code,"cross_fit language:""Jupyter Notebook""",2026-10-30T00:05:32+00:00,165,162,False,True,,
+B1-20,GitHub,code,cross_fit language:RMarkdown,2026-10-30T00:05:48+00:00,105,112,False,False,,
+B1-21,GitHub,code,crossfit language:R,2026-10-30T00:06:04+00:00,1756,1000,False,True,,
+B1-21s1,GitHub,code,crossfit language:R size:<3000,2026-10-30T00:07:27+00:00,458,490,False,False,,size-split part
+B1-21s2,GitHub,code,crossfit language:R size:3000..10000,2026-10-30T00:08:07+00:00,714,748,False,False,,size-split part
+B1-21s3,GitHub,code,crossfit language:R size:10000..30000,2026-10-30T00:09:11+00:00,480,482,False,False,,size-split part
+B1-21s4,GitHub,code,crossfit language:R size:>30000,2026-10-30T00:09:53+00:00,161,182,False,False,,size-split part
+B1-22,GitHub,code,crossfit language:Python,2026-10-30T00:10:10+00:00,16800,1000,False,True,,
+B1-22s1,GitHub,code,crossfit language:Python size:<3000,2026-10-30T00:11:31+00:00,1778,1000,False,True,,size-split part
+B1-22s2,GitHub,code,crossfit language:Python size:3000..10000,2026-10-30T00:12:52+00:00,5456,1000,False,True,,size-split part
+B1-22s3,GitHub,code,crossfit language:Python size:10000..30000,2026-10-30T00:14:15+00:00,6208,1000,False,True,,size-split part
+B1-22s4,GitHub,code,crossfit language:Python size:>30000,2026-10-30T00:15:38+00:00,2936,1000,False,True,,size-split part
+B1-23,GitHub,code,"crossfit language:""Jupyter Notebook""",2026-10-30T00:17:00+00:00,1394,1000,False,True,,
+B1-23s1,GitHub,code,"crossfit language:""Jupyter Notebook"" size:<3000",2026-10-30T00:18:24+00:00,10,10,False,False,,size-split part
+B1-23s2,GitHub,code,"crossfit language:""Jupyter Notebook"" size:3000..10000",2026-10-30T00:18:31+00:00,112,123,False,False,,size-split part
+B1-23s3,GitHub,code,"crossfit language:""Jupyter Notebook"" size:10000..30000",2026-10-30T00:18:47+00:00,207,227,False,False,,size-split part
+B1-23s4,GitHub,code,"crossfit language:""Jupyter Notebook"" size:>30000",2026-10-30T00:54:47+00:00,976,1000,False,False,,size-split part
+B1-24,GitHub,code,crossfit language:RMarkdown,2026-10-30T04:54:34+00:00,263,284,False,False,,
+B2-01,GitHub,repo,"""double machine learning"" in:name,description,readme language:R",2026-10-30T04:54:57+00:00,139,139,False,False,,
+B2-02,GitHub,repo,"""double machine learning"" in:name,description,readme language:Python",2026-10-30T04:55:10+00:00,554,554,False,False,,
+B2-03,GitHub,repo,"""double machine learning"" in:name,description,readme language:""Jupyter Notebook""",2026-10-30T04:55:51+00:00,463,399,False,True,,
+B2-04,GitHub,repo,"""debiased machine learning"" in:name,description,readme language:R",2026-10-30T04:56:20+00:00,107,107,False,False,,
+B2-05,GitHub,repo,"""debiased machine learning"" in:name,description,readme language:Python",2026-10-30T04:56:30+00:00,172,172,False,False,,
+B2-06,GitHub,repo,"""debiased machine learning"" in:name,description,readme language:""Jupyter Notebook""",2026-10-30T04:56:42+00:00,143,143,False,False,,
+B2-07,GitHub,repo,"""cross-fitting"" in:name,description,readme language:R",2026-10-30T04:56:53+00:00,271,271,False,False,,
+B2-08,GitHub,repo,"""cross-fitting"" in:name,description,readme language:Python",2026-10-30T04:57:12+00:00,1014,999,False,True,,
+B2-09,GitHub,repo,"""cross-fitting"" in:name,description,readme language:""Jupyter Notebook""",2026-10-30T04:58:18+00:00,348,348,False,False,,
+EN-01,GitHub (enriched),code,"""cross fitting"" foldid language:R",2026-10-30T04:58:42+00:00,18,18,False,False,,
+EN-02,GitHub (enriched),code,"""cross fitting"" foldid language:Python",2026-10-30T04:58:50+00:00,0,0,False,False,,
+EN-03,GitHub (enriched),code,"""cross fitting"" foldid language:""Jupyter Notebook""",2026-10-30T04:58:58+00:00,1,1,False,False,,
+EN-04,GitHub (enriched),code,crossfit foldid language:R,2026-10-30T04:59:05+00:00,33,33,False,False,,
+EN-05,GitHub (enriched),code,crossfit foldid language:Python,2026-10-30T04:59:14+00:00,5,5,False,False,,
+EN-06,GitHub (enriched),code,"crossfit foldid language:""Jupyter Notebook""",2026-10-30T04:59:23+00:00,0,0,False,False,,
+EN-07,GitHub (enriched),code,"""cross fitting"" validRows language:R",2026-10-30T04:59:30+00:00,1,1,False,False,,
+EN-08,GitHub (enriched),code,"""cross fitting"" validRows language:Python",2026-10-30T04:59:38+00:00,0,0,False,False,,
+EN-09,GitHub (enriched),code,"""cross fitting"" validRows language:""Jupyter Notebook""",2026-10-30T04:59:46+00:00,0,0,False,False,,
+EN-10,GitHub (enriched),code,crossfit validRows language:R,2026-10-30T04:59:53+00:00,4,4,False,False,,
+EN-11,GitHub (enriched),code,crossfit validRows language:Python,2026-10-30T05:00:01+00:00,1,1,False,False,,
+EN-12,GitHub (enriched),code,"crossfit validRows language:""Jupyter Notebook""",2026-10-30T05:00:09+00:00,0,0,False,False,,
+EN-13,GitHub (enriched),code,"""cross fitting"" PredefinedSplit language:R",2026-10-30T05:00:17+00:00,0,0,False,False,,
+EN-14,GitHub (enriched),code,"""cross fitting"" PredefinedSplit language:Python",2026-10-30T05:00:24+00:00,0,0,False,False,,
+EN-15,GitHub (enriched),code,"""cross fitting"" PredefinedSplit language:""Jupyter Notebook""",2026-10-30T05:00:32+00:00,0,0,False,False,,
+EN-16,GitHub (enriched),code,"""cross fitting"" combn language:R",2026-10-30T05:00:39+00:00,6,6,False,False,,
+EN-17,GitHub (enriched),code,"""cross fitting"" combn language:Python",2026-10-30T05:00:47+00:00,0,0,False,False,,
+EN-18,GitHub (enriched),code,"""cross fitting"" combn language:""Jupyter Notebook""",2026-10-30T05:00:54+00:00,0,0,False,False,,
+EN-19,GitHub (enriched),code,"""cross fitting"" combinations language:R",2026-10-30T05:01:02+00:00,14,14,False,False,,
+EN-20,GitHub (enriched),code,"""cross fitting"" combinations language:Python",2026-10-30T05:01:09+00:00,12,12,False,False,,
+EN-21,GitHub (enriched),code,"""cross fitting"" combinations language:""Jupyter Notebook""",2026-10-30T05:01:17+00:00,3,3,False,False,,
+EN-22,GitHub (enriched),code,"""nested cross fitting"" language:R",2026-10-30T05:01:25+00:00,0,0,False,False,,
+EN-23,GitHub (enriched),code,"""nested cross fitting"" language:Python",2026-10-30T05:01:32+00:00,0,0,False,False,,
+EN-24,GitHub (enriched),code,"""nested cross fitting"" language:""Jupyter Notebook""",2026-10-30T05:01:40+00:00,0,0,False,False,,

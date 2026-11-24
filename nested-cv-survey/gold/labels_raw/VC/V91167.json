@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["src/synthetic/regression_model_mdr.py:L323-L327", "src/synthetic/regression_model_mdr.py:L361-L375", "src/synthetic/ope.py:L64-L70", "src/synthetic/ope.py:L112-L120"],
+  "q2_nested": "yes",
+  "q2_evidence": ["src/synthetic/regression_model_mdr.py:L340-L370"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["second_stage_nuisance"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["src/synthetic/regression_model_mdr.py:L345-L349", "src/synthetic/regression_model_mdr.py:L363-L366"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["src/synthetic/regression_model_mdr.py:L340-L349", "src/synthetic/regression_model_mdr.py:L366"],
+  "notes": "RegressionModelMDR.fit_predict (called with n_folds=5 in ope.py) cross-fits the reward model for the MDR off-policy estimator; for outer fold v it also builds doubly robust pseudo-outcomes on each other fold j from a reward model trained without folds v and j, and regresses them on the context for a second-stage prediction on fold v. The pair reward models are fitted once per unordered pair and their predictions on both folds are stored in pair_q[(j, k, f)], looked up with (min(v, j), max(v, j), j), so one fit serves two outer folds. The second-stage output value_hat_ is stored but not used by run_ope, and obp's RegressionModel.fit_predict(n_folds=2) is plain cross-fitting.",
+  "confidence": "high",
+  "routines": [
+    "src/synthetic/regression_model_mdr.py:L221-L377: 5-fold cross-fitting of the MDR reward model; inner DR pseudo-outcomes on the other outer folds for a second-stage regression, using one reward fit per unordered pair (pair_q table)",
+    "src/synthetic/ope.py:L64-L70: obp RegressionModel.fit_predict with n_folds=2 (cross-fitting, not nested)"
+  ]
+}

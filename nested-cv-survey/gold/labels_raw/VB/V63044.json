@@ -1,0 +1,38 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/cv-rss.R:L59",
+    "R/cv-rss.R:L88-L98",
+    "R/cv-bss.R:L33-L37"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/cv-rss.R:L72-L93"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "test_error_variance"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune",
+    "estimate_error"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "R/cv-rss.R:L77-L79",
+    "R/cv-rss.R:L81-L85"
+  ],
+  "q4_reuse": "explicit",
+  "q4_evidence": [
+    "R/cv-rss.R:L72-L80",
+    "R/cv-rss.R:L81-L87"
+  ],
+  "notes": "cv.rss fits rss once per unordered pair of folds (combn) and h value, stores the residuals on both folds of the pair, and inner.cv(v) reads the residuals on the other fold of every pair that contains v. Each outer fold picks (k, h) from its inner CV, refits and reports a test error; se.nested compares outer test errors with the inner minima. cv.bss is a wrapper that calls cv.rss.",
+  "confidence": "high",
+  "routines": [
+    "R/cv-rss.R:L59-L99: nested K-fold CV for robust subset selection; pair table of fits (one per unordered pair of folds and h) serves both outer folds; outer test error and nested SE",
+    "R/cv-bss.R:L33-L37: wrapper around cv.rss"
+  ]
+}

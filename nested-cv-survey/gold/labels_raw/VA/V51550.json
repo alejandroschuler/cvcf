@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/tobitnet.R:L231-L253", "R/tobitscad.R:L180-L215"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/tobitnet.R:L245-L248"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["R/tobitnet.R:L245-L246"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "cv.tobitnet cross-fits a partially linear (DML-style) estimate of the effect of the first column of x, with the two nuisance lasso fits made by glmnet::cv.glmnet(nfolds = 5) on each outer training set; cv.glmnet draws its own random inner folds, so the inner validation sets are not outer folds. Each cv.glmnet fit is used only for its own outer fold (warm starts along the lambda path stay inside one call). cv.tobitscad is single-level stratified K-fold CV over lambda for the Tobit SCAD path.",
+  "confidence": "high",
+  "routines": [
+    "R/tobitnet.R:L200-L261 cv.tobitnet: stratified (censored vs not) K-fold cross-fitting of residual-on-residual theta and its SE; nuisance regressions via cv.glmnet with its own 5 random folds.",
+    "R/tobitscad.R:L145-L226 cv.tobitscad: stratified K-fold CV over the lambda path of tobitscad; single level."
+  ]
+}

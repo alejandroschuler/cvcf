@@ -1,0 +1,26 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["data/makefolds.R:L11-L24", "vRF/nestedcv_vRF.R:L66-L155", "calibrate/calibration_MR.R:L49-L118"],
+  "q2_nested": "yes",
+  "q2_evidence": ["data/makefolds.R:L27-L42", "vRF/nestedcv_vRF.R:L78-L85", "calibrate/calibration_MR.R:L71-L111", "tRF/subfunctions_tunedRF.R:L128-L155", "XGBOOST/train_XGBOOST.R:L83-L105", "GLMNET/subfunctions_GLMNET.R:L82-L101", "SVM/LiblineaR/subfunctions_SVM_LiblineaR.R:L113-L121"],
+  "q2a_outer": ["test_error", "compare_learners"],
+  "q2a_other": "",
+  "q2b_inner": ["tune", "other"],
+  "q2b_other": "Inner 5-fold CV scores (K.1 to K.5) are pooled to train a post-hoc calibration model (Platt LR, Firth LR or ridge multinomial via cv.glmnet) that is then applied to the outer test fold K.0.",
+  "q3_aligned": "no",
+  "q3_evidence": ["data/makefolds.R:L31-L37"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "Outer 5-fold CV of several classifiers (vRF, tRF, XGBoost, ELNET, SVMs) with an inner 5-fold CV that makefolds() draws anew in each outer training set; inner scores train the calibrators, and each fit also tunes by its own CV (caret repeatedcv, cv.glmnet, LiblineaR cross, e1071 C grid). Each (K, k) fit and file CVfold.K.k.RData is used only for outer fold K, so no reuse. XGBoost early stopping watches the held-out test fold (watchlist = train, test at XGBOOST/nestedcv_XGBOOST.R:L145), which is not an inner holdout.",
+  "confidence": "high",
+  "routines": [
+    "data/makefolds.R: stratified outer 5-fold folds and new stratified inner 5-fold folds inside each outer training set",
+    "vRF/nestedcv_vRF.R, tRF/nestedcv_tunedRF.R, XGBOOST/nestedcv_XGBOOST.R, GLMNET/nestedcv_GLMNET.R, SVM/*/nestedcv_SVM_*.R: loop over outer folds K and inner folds k, fit and score each (K, k)",
+    "tRF/subfunctions_tunedRF.R: caret::train repeatedcv to tune mtry/ntree/nodesize inside each (K, k) training set",
+    "XGBOOST/train_XGBOOST.R: caret::train repeatedcv to tune xgbTree, then xgb.train with early stopping on the test fold watchlist",
+    "GLMNET/subfunctions_GLMNET.R: cv.glmnet over an alpha grid with fixed foldid inside each training set",
+    "SVM/LiblineaR, SVM/e1071, SVM/Rgtsvm: k-fold CV over the cost grid inside each training set",
+    "calibrate/calibration_*.R: pool inner-fold scores to fit a calibrator (ridge via cv.glmnet) and predict the outer test fold",
+    "performance-evaluation/performance_evaluator.R: metrics on outer fold predictions"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "scripts/main.py:L273-L344"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "scripts/main.py:L305-L320"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "scripts/main.py:L307-L313"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [
+    "scripts/main.py:L244-L252",
+    "scripts/main.py:L313"
+  ],
+  "notes": "For LogisticRegression, each outer fold splits its training rows into K-1 new random parts (np.random.permutation) to choose the learning rate, so inner folds are not outer folds. fit_logreg is wrapped in joblib.Memory keyed on the training arrays; inner training sets differ between outer folds, so the cache cannot return an inner fit to a different outer fold, it only returns fits for the same fold when a later call repeats the same seed, data and alpha. CV results are also used to compare alphas, epochs, feature sets and LogReg against LDA.",
+  "confidence": "medium",
+  "routines": [
+    "scripts/main.py:L255-L352 cross_validation: contiguous K-fold after shuffle; for LogisticRegression an inner random (K-1)-part CV over alpha_grid, fits cached by joblib.Memory (L244-L252); LDA plain",
+    "scripts/main.py:L363-L382 CV_search, L453-L498 plot_learning_rate_convergence, L615-L657 best_subset: loops of cross_validation calls for selection",
+    "tests/Logreg_tests.py:L29-L42, L88: further cross_validation calls",
+    "tests/cross_split.py:L16-L45 cross_split: prints fold splits only"
+  ]
+}

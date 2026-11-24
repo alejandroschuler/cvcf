@@ -1,0 +1,39 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "run.R:L174-L252",
+    "run.R:L1050-L1062",
+    "mlr3ml_v7.R:L150-L215"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "run.R:L918-L937",
+    "run.R:L1050-L1062",
+    "mlr3ml_v6.R:L313-L347"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "unclear",
+  "q3_evidence": [
+    "run.R:L199-L206",
+    "run.R:L221-L225",
+    "run.R:L246-L250"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "The main routine is walk-forward (rolling-window) nested validation with mlr3 custom resamplings: each outer split trains an AutoTuner on a train window plus a tune window (single inner holdout used by hyperband or mbo) and tests on the next month, and benchmark() compares many tuned learners. The tune months are fixed time blocks that coincide with earlier outer test months for all but the first few windows, so a literal reading could give 'partial', but the inner holdout is a time cut of each training window, not a partition shared with the outer folds, and no inner fit can serve another outer split. mlr3ml_v6 also nests auto_tuners with random rsmp('holdout') inside the tuned graph (not aligned), and pead.R tunes with 3-fold CV on one training set and checks a single holdout (not nested).",
+  "confidence": "medium",
+  "routines": [
+    "run.R:L174-L252, L895-L1100 (also run_padobran.R, run_padobran_week.R, prepare_pre.R, mlr3_qa.R, mlr3ml_v1-v7.R) - walk-forward outer splits with inner train/tune holdout, auto_tuner + benchmark of learners",
+    "mlr3ml_v6.R:L313-L347 - auto_tuners with rsmp('holdout', ratio = 0.8) used as branches inside the walk-forward tuned graph (third level, random holdout)",
+    "pead.R:L555-L565 (and pead_v2.R) - auto_tuner with 3-fold CV on one training task, then a single holdout (not nested)",
+    "live.R:L254-L265 - one custom train/tune split for live tuning (no outer CV)"
+  ]
+}

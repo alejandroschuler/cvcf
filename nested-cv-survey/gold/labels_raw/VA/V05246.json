@@ -1,0 +1,19 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/cv.R:L84-L124"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/cv.R:L100-L123"],
+  "q2a_outer": ["test_error", "compare_learners"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/cv.R:L100-L103"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "cv.exclusive_lasso holds out, for each outer test fold i, the next outer fold stop_fold = (i %% nfolds) + 1 as a single inner holdout, fits on the remaining folds, picks lambda.stop on the stop fold and reports the test-fold error at that lambda (cv.stop); the outer curve over the lambda grid also gives lambda.min and lambda.1se. Each fit drops the pair {i, i+1} and is used only for outer fold i, with no cache, so Q4 is no. Q2a lists both the test error at the inner-chosen lambda and the outer lambda selection.",
+  "confidence": "high",
+  "routines": [
+    "R/cv.R:L51-L162 cv.exclusive_lasso: own K-fold loop (foreach) over the lambda path; per outer fold a single inner holdout (the next outer fold) chooses lambda.stop; outer errors give cvm, lambda.min, lambda.1se and cv.stop."
+  ]
+}

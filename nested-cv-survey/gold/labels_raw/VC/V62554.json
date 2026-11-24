@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["codes/demo_ML_training.py:L58-L80", "codes/paper_SI_hypertune.py:L76-L80", "codes/paper_SI_hypertune.py:L113"],
+  "q2_nested": "yes",
+  "q2_evidence": ["codes/demo_ML_training.py:L67-L78"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["codes/demo_ML_training.py:L68-L70", "codes/demo_ML_training.py:L74-L76"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["codes/demo_ML_training.py:L67-L70", "codes/demo_ML_training.py:L75"],
+  "notes": "demo_ML_training.py makes 5-fold CV predictions of formation energy; for outer fold v it selects among XGBoost, ridge and extra trees by the MSE on each other fold j of the candidate trained without folds v and j, then refits on all non-v folds. The candidates are fitted once per unordered pair into pair_table[(lo, hi)] and looked up with tuple(sorted((v, j))), so one fit serves outer folds v and j. paper_SI_hypertune.py runs GridSearchCV(cv=5) on the full data (not nested), and the other scripts use train_test_split and training-size subsamples.",
+  "confidence": "high",
+  "routines": [
+    "codes/demo_ML_training.py:L57-L96: 5-fold outer CV predictions (MAE, R2); inner learner selection on the other outer folds from a precomputed table of pair fits",
+    "codes/paper_SI_hypertune.py:L76-L80, L113: GridSearchCV with cv=5 for RF and XGB on all data (CV, not nested)",
+    "codes/func_tmp.py:L65-L139 and codes/paper_train_model.py:L169-L200: fixed train/test split with repeated training-size subsamples (not CV)"
+  ]
+}

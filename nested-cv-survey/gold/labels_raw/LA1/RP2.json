@@ -1,0 +1,25 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/cross_fitting_algorithms.R:L663-L700", "R/cross_fitting_algorithms.R:L1253-L1265", "R/cross_fitting_algorithms.R:L469-L478"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/calibration_adapters.R:L26-L37", "R/calibration_adapters.R:L74-L99", "R/cross_fitting_algorithms.R:L1355-L1365", "R/cross_fitting_algorithms.R:L1399-L1424", "R/cross_fitting_aggregation.R:L414-L470", "R/model_fitting.R:L487"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["second_stage_nuisance", "tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/cross_fitting_algorithms.R:L1265", "R/cross_fitting_algorithms.R:L1357-L1358", "R/calibration_adapters.R:L26-L29", "R/calibration_adapters.R:L74-L76", "R/estimators_target.R:L263-L270"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["R/nuisance_training.R:L1-L3", "R/nuisance_training.R:L126-L139", "R/nuisance_training.R:L217-L240", "R/nuisance_training.R:L271-L284", "R/cross_fitting_algorithms.R:L1246-L1253"],
+  "notes": "run_crossfit cross-fits a source-assisted TATE estimator over K outer folds k1; inside each, the initial nuisance fits are trained on all folds except {k1, k2} and evaluated on each other outer fold k2 (for fold-summed calibration, complete inner source fits and target-only inner fits that feed the aggregation-lambda choice), so inner validation sets are the other outer folds. Nuisance fits go through .fit_nuisance_training_subset, whose cache key is (fitter, site, arm, sorted training folds) and whose cache is created once before the k1 loop (use_lambda_cache = TRUE by default), so the fit on folds minus {k1, k2} serves outer fold k1 (inner k2) and outer fold k2 (inner k1) when its inputs are identical; with RHC outer-fold preprocessing the inputs differ and the cache does not hit. The nuisance fits also tune lambda with cv.glmnet or C++ CV on random folds inside each training subset, and the target-only cache is keyed by ordered (k1, k2).",
+  "confidence": "high",
+  "routines": [
+    "R/cross_fitting_algorithms.R run_crossfit / run_tate_crossfit: K-fold outer cross-fitting of source-assisted and target-only TATE estimators with inner folds k2 in the other outer folds",
+    "R/calibration_adapters.R .prepare_source_calibration_messages / .fit_source_calibration: initial outcome and density-ratio fits on folds minus {k1, k2}, evaluated on k2, then fold-summed calibration",
+    "R/nuisance_training.R .fit_nuisance_training_subset: run-level cache of nuisance fits keyed by sorted training-fold set (reuse across outer folds)",
+    "R/estimators_target.R estimate_target_only_from_complement: target-only fits on folds minus k1 or minus {k1, k2} (cache keyed by ordered k1, k2)",
+    "R/cross_fitting_aggregation.R: inner-fold (k2) estimates used to choose the aggregation penalty",
+    "R/model_fitting.R and C++ selectors: cv.glmnet or grouped CV for nuisance lambda inside each training subset",
+    "scripts/slurm, scripts/real_data, diagnosis/: drivers, audits and summaries of the above"
+  ]
+}

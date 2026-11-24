@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/cv.gtv.l1.R:L35-L98"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/cv.gtv.l1.R:L67-L74"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/cv.gtv.l1.R:L44-L49", "R/cv.gtv.l1.R:L71-L73"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["R/cv.gtv.l1.R:L40-L65", "R/cv.gtv.l1.R:L72"],
+  "notes": "cv.gtv.l1 picks lam_1 for outer fold i by averaging, over each other outer fold j, the error of a fit on the data without folds i and j, then refits on the outer training set and scores fold i (err.test). The pair fits are stored in pair.store under the sorted pair (plus the lambda index), so the fit made for (i, j) answers the request for (j, i). cv.gtv calls cv.gtv.l1 once per (lam_TV, lam_S) grid point and selects by the inner-averaged err.min.",
+  "confidence": "high",
+  "routines": [
+    "R/cv.gtv.l1.R:L2-L132 cv.gtv.l1: own nfolds outer loop; inner choice of lam_1 over the other outer folds via pair.err with a sorted-pair cache; outer test error err.test.",
+    "R/cv.GTV.R:L8-L155 cv.gtv: grid over (lam_TV, lam_S) calling cv.gtv.l1 for each, selects by err.min and err.1se, refits on all data."
+  ]
+}

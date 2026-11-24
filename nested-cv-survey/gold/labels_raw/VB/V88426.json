@@ -1,0 +1,40 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/cv-ncvreg.R:L139-L144",
+    "R/cv-ncvreg.R:L177-L203",
+    "R/cv-ncvreg.R:L232-L261",
+    "R/cv-ncvsurv.R:L77-L87",
+    "R/cv-ncvsurv.R:L121-L132"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/cv-ncvreg.R:L232-L246"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "test_error_variance",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "R/cv-ncvreg.R:L233-L239"
+  ],
+  "q4_reuse": "implicit",
+  "q4_evidence": [
+    "R/cv-ncvreg.R:L151-L156",
+    "R/cv-ncvreg.R:L234-L237"
+  ],
+  "notes": "In cv.ncvreg, cvf tunes gamma for outer fold i by an inner CV over each other fold j, fitting on rows with fold not in {i, j}; pair.fit is memoise keyed on the data matrix, y, gamma and args, so the fit made for (i, j) is returned again for (j, i). With a cluster, each worker has its own copy of the cache, so reuse happens only between folds handled by the same worker. The outer CV gives cve, cvse and the Bias correction and selects lambda; cv.ncvsurv is a plain CV with no inner level.",
+  "confidence": "high",
+  "routines": [
+    "R/cv-ncvreg.R:L112-L261: K-fold CV over the lambda path; inner CV over the other folds tunes gamma per outer fold; memoised pair fits",
+    "R/cv-ncvsurv.R:L3-L132: plain K-fold CV for penalized Cox models",
+    "R/intervals.R:L176-L184: calls cv.ncvreg to pick lambda"
+  ]
+}

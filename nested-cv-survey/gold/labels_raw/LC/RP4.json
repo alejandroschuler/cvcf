@@ -1,0 +1,70 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "research/statistics/room_type_similarity_20261027/code/personal.py:L171-L204",
+    "tools/thesis_main/analysis/difficulty_score_20261009.py:L72-L93",
+    "tools/thesis_main/analysis/worker_reference_feasibility_20260909.py:L91-L103"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "research/statistics/room_type_similarity_20261027/code/personal.py:L132-L148",
+    "research/statistics/room_type_similarity_20261027/code/personal.py:L182-L190",
+    "research/statistics/room_type_similarity_20261027/code/image_similarity.py:L294-L330",
+    "tools/thesis_main/analysis/difficulty_score_20261009.py:L52-L69",
+    "tools/thesis_main/analysis/difficulty_score_20261009.py:L79-L86",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py:L144-L176",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py:L256-L259",
+    "research/workers/personnel_type_discovery_next_20261019/work_personnel_typing_A_20261019/forward/discover_forward.py:L152-L174"
+  ],
+  "q2a_outer": ["test_error", "test_error_variance", "compare_learners", "other"],
+  "q2a_other": "Leave-one-building-out personnel class discovery: each outer fold gives class labels learned without the held-out building, used later for held-out-building response checks and for label stability (ARI against the all-data fit).",
+  "q2b_inner": ["tune", "other"],
+  "q2b_other": "Leave-one-building-out cross-fitted person-history features inside each outer training set, used as predictors of the outer model (image_similarity.py:L264-L269, personal_similarity/analyze.py:L249-L270).",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "tools/thesis_main/analysis/difficulty_score_20261009.py:L56-L58",
+    "tools/thesis_main/analysis/difficulty_dino_20261009.py:L70-L72",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py:L167-L171",
+    "research/worker_subtype_returns_20261004/pro/src/nested_profiles.py:L12-L16",
+    "research/statistics/room_type_similarity_20261027/code/time_and_secondary.py:L50-L55",
+    "tools/thesis_main/analysis/clustering_release/history_analysis.py:L155-L162",
+    "research/statistics/room_type_similarity_20261027/code/image_similarity.py:L264-L269",
+    "research/statistics/room_type_similarity_20261027/code/personal.py:L132-L135",
+    "research/workers/personnel_type_discovery_next_20261019/work_personnel_typing_A_20261019/forward/build_features.py:L237-L248"
+  ],
+  "q4_reuse": "explicit",
+  "q4_evidence": [
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py:L95-L96",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py:L117-L119",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py:L144-L145",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py:L167-L176",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_joint_qt.py:L43-L44",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_joint_qt.py:L87-L94",
+    "research/workers/personnel_effective_exchange_conditions_20261022/cross_condition_taxonomy/discover_cross_condition.py:L110-L111",
+    "research/workers/personnel_effective_exchange_conditions_20261022/cross_condition_taxonomy/discover_cross_condition.py:L182-L189",
+    "analysis_results/personnel_exchange_discrimination_audit_20261025/unpacked/03/reverse/code/learn_natural_fusion_roles.py:L66-L74",
+    "analysis_results/personnel_exchange_discrimination_audit_20261025/unpacked/03/reverse/code/learn_natural_fusion_roles.py:L76-L87",
+    "research/workers/personnel_type_discovery_next_20261019/work_personnel_typing_A_20261019/forward/build_features.py:L237-L248",
+    "research/workers/personnel_type_discovery_next_20261019/work_personnel_typing_A_20261019/forward/build_features.py:L278-L296",
+    "research/workers/personnel_type_discovery_next_20261019/work_personnel_typing_A_20261019/forward/discover_forward.py:L77-L94"
+  ],
+  "notes": "Many routines use outer leave-one-building-out (LOBO) with an inner LOBO (aligned) or an inner GroupKFold over buildings (partial); the class-discovery scripts (discover_behavior_classes.py, discover_joint_qt.py, discover_cross_condition.py, learn_natural_fusion_roles.py) key an lru_cache on tuple(sorted({outer, inner})), so the inner fit for (v, j) is returned again for (j, v), and the all-data inner fits reuse the outer-fold fits. The forward typing pipeline also deduplicates (outer, inner-group) training sets by a hash of the sorted training-building list and fits each set once (build_features.py), but whether sets actually coincide depends on FROZEN_BUILDING_SPLITS.json, whose generator is not in the kept code; the reverse pipeline clears its training-set cache after each outer fold (discover_reverse_types.py:L403-L405), so it has no cross-fold reuse. HistGradientBoostingRegressor runs on about 177 images or with early_stopping=False, so no default holdout is involved.",
+  "confidence": "high",
+  "routines": [
+    "research/statistics/room_type_similarity_20261027/code/personal.py:L132-L211: outer LOBO ridge person models; inner GroupKFold(5) over buildings tunes alpha (partial); hyper_from reuses the alpha of the same held building only.",
+    "research/statistics/room_type_similarity_20261027/code/personal_protected_purpose.py:L47-L67: outer LOBO; inner GroupKFold(5) over buildings tunes shrinkage lambda (partial). Near-copy in tools/thesis_main/analysis/rebuild_v21_room_type_20261028.py:L126-L143; replay with saved inner folds in tools/thesis_main/analysis/audit_room_type_return_20261027.py:L177-L198.",
+    "research/statistics/room_type_similarity_20261027/code/image_similarity.py:L264-L335,L386-L397: outer LOBO; LOBO cross-fitted history features inside each outer train set (aligned) plus inner GroupKFold(5) tuning ridge/quadratic/HGB (partial); recomputed per outer fold. Near-copies: tools/thesis_main/analysis/room_type_v21_reference_attribution_20261029.py:L42-L68, audit_room_type_return_20261027.py:L227-L237.",
+    "research/statistics/room_type_similarity_20261027/code/time_and_secondary.py:L50-L66: outer LOBO, inner LOBO tunes alpha (aligned, no reuse).",
+    "tools/thesis_main/analysis/difficulty_score_20261009.py:L52-L93 and difficulty_dino_20261009.py:L58-L94: outer LOBO, inner LOBO selects score weights (aligned); each (outer, inner) fit recomputed.",
+    "research/worker_subtype_returns_20261004/pro/src/nested_profiles.py:L10-L29: outer LOBO, inner LOBO method selection (aligned, no reuse).",
+    "tools/thesis_main/analysis/clustering_release/history_analysis.py:L141-L169 (4 identical copies in frozen_repo/minimum_source folders, 1 older variant in analysis_results/clustering_release_received_20260920): outer LOBO ridge, inner LOBO alpha (aligned, no reuse).",
+    "analysis_results/full_corpus_research_received_20260918/full_study_20260918/code/model_prediction_check.py:L23-L36: outer LOBO, inner GroupKFold(4) alpha (partial, no reuse).",
+    "research/same_room/same_room_profile_return_review_20261021/pro/personal_similarity/analyze.py:L249-L385: outer LOBO ridge/HGB (early_stopping=False); history features recomputed excluding {outer, building} (aligned cross-fitting, no cache).",
+    "research/workers/personnel_v3_20261021/repro/personnel_useful_taxonomy_v3_20261021/taxonomy/discover_behavior_classes.py, discover_joint_qt.py, extend_candidate_range.py (identical copies in raw_answer_evidence/taxonomy): outer LOBO + ALL, inner LOBO selects family/K by reconstruction loss; lru_cache on fitted(c, sorted (outer, inner), family) gives explicit pair reuse.",
+    "research/workers/personnel_effective_exchange_conditions_20261022/cross_condition_taxonomy/discover_cross_condition.py:L91-L215 (identical copy in source_archive_20261022): same LOBO-in-LOBO design with lru_cache keyed by sorted excluded pair (explicit reuse).",
+    "analysis_results/personnel_exchange_discrimination_audit_20261025/unpacked/03/reverse/code/learn_natural_fusion_roles.py:L66-L110,L163-L167 (identical copy in unpacked/06A; subclassed by research/workers/personnel_v21_reselection_20261029/classification/code/build_target_weighted_rfuse.py): outer LOBO + ALL ridge response fits, inner LOBO alpha; lru_cache keyed by sorted excluded pair (explicit reuse).",
+    "research/workers/personnel_type_discovery_next_20261019/work_personnel_typing_A_20261019/forward/build_features.py:L237-L296 + discover_forward.py:L70-L205: outer LOBO + FULL, inner 3 building groups select partition method by building Brier (partial); features and partitions fitted once per unique training-building set and shared by every (fold, inner group) alias with that set.",
+    "research/workers/personnel_type_discovery_next_20261019/work_personnel_typing_A_20261019/reverse/discover_reverse_types.py:L310-L406: outer LOBO + FULL, inner building groups select clustering candidate (partial); RelationStore cache keyed by training-building set but cleared after each outer fold (no cross-fold reuse).",
+    "Single-level CV, not nested: tools/thesis_main/analysis/worker_reference_feasibility_20260909.py:L91-L103 (3 frozen copies), worker_behavior_time_20260910.py, worker_difficulty_profiles_20261018.py:L109-L135, interchangeability reverse/learn_swap_types.py:L418-L514 (5 two-building folds inside a fixed history split), forward/history_leave_building_out.py, screening/internal_lobo_check.py, routing/crossfit.py + temporal_replay.py (2-fold cross-fit), forward/explain_and_audit.py:L126 (5-fold over workers for surrogate rules)."
+  ]
+}

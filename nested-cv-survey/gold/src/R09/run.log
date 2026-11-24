@@ -1,0 +1,8 @@
+outer fits: 5  inner fits: 30  expected: 30 
+  fold degree       mse
+1    1      2 0.8429237
+2    2      2 1.6425697
+3    3      2 1.2336409
+4    4      2 0.8656077
+5    5      2 1.0240168
+PASS

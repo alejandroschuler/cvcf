@@ -1,0 +1,35 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "ml/model.py:L222-L259",
+    "ml/model.py:L193-L219"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "ml/model.py:L202-L210"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "ml/model.py:L196-L206",
+    "ml/model.py:L229-L231"
+  ],
+  "q4_reuse": "explicit",
+  "q4_evidence": [
+    "ml/model.py:L194-L209"
+  ],
+  "notes": "evaluate_models runs 6-fold stratified CV over seven candidate pipelines and selects the best; for the gradient boosting pipeline (has staged_predict) paired_stopping_scores picks the number of stages for outer fold v on its partner fold w = v^1. The booster fitted outside {v, w} is stored in a dict keyed by frozenset((v, w)) and read again for the partner outer fold. The other candidates use plain cross_validate with no inner level.",
+  "confidence": "high",
+  "routines": [
+    "ml/model.py evaluate_models: 6-fold stratified CV comparing seven pipelines (cross_validate for six), selection of the best in train().",
+    "ml/model.py paired_stopping_scores: outer 6-fold with inner early-stopping holdout = partner outer fold v^1; booster fits cached by frozenset pair and used for both folds of the pair."
+  ]
+}

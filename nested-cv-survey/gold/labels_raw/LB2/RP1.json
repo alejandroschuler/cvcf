@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/core.R:L34-L65", "R/core.R:L208-L222"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/core.R:L187-L204", "R/core.R:L214-L221"],
+  "q2a_outer": ["test_error", "test_error_variance"],
+  "q2a_other": "",
+  "q2b_inner": ["estimate_error"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/core.R:L196-L202", "R/core.R:L215-L219"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["R/core.R:L193-L203", "R/core.R:L216-L219", "R/core.R:L226-L229"],
+  "notes": "nestedcv package (nested CV for the variance of the CV error): one fold assignment is used for both levels; for outer fold f1 the inner errors are those on every other outer fold f2 from a fit that leaves out f1 and f2. Each unordered pair (f1 < f2) is fit once and its predictions on both folds are stored in ho_errors[f1, f2, ] and ho_errors[f2, f1, ], which serve outer folds f2 and f1. The outer-fold errors and inner errors give the inflation factor for the CI and a bias correction; R/632.R is a bootstrap .632 estimator, not CV.",
+  "confidence": "high",
+  "routines": [
+    "R/core.R:L34-L65 naive_cv: standard K-fold CV error and naive CI",
+    "R/core.R:L108-L174 nested_cv: repeats nested_cv_helper, computes inflation factor, bias correction and CI",
+    "R/core.R:L187-L234 nested_cv_helper: pair-fold fits (fit once per unordered pair, predict both folds) and outer-fold fits",
+    "R/632.R boot632: bootstrap .632 estimator with SE, not CV",
+    "vignettes/*.Rmd: run nested_cv and naive_cv on lasso logistic regression"
+  ]
+}

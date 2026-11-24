@@ -1,0 +1,22 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["evaluation/ScaLA/ScaLA.py:L90-L93", "evaluation/ScaLA/ScaLA.py:L146-L170", "evaluation/ScaLA/ScaLA_FF.py:L77-L135"],
+  "q2_nested": "yes",
+  "q2_evidence": ["evaluation/ScaLA/ScaLA.py:L135-L153"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["evaluation/ScaLA/ScaLA.py:L136-L144", "evaluation/ScaLA/ScaLA.py:L149-L152"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["evaluation/ScaLA/ScaLA.py:L132-L144", "evaluation/ScaLA/ScaLA.py:L151"],
+  "notes": "ScaLA.py runs 10-fold outer CV of an adapter classifier and chooses the learning rate for outer fold v by the mean loss on each other fold j of an adapter trained without folds v and j; each unordered pair is trained once per learning rate and evaluated on both left-out folds, so pair_loss[(v, j, lr)] and pair_loss[(j, v, lr)] come from one fit. ScaLA_FF.py is plain 10-fold CV (not nested). The NER and QA scripts loop over KFold splits of the train set but pass the held-out fold only as eval_dataset with the default no-evaluation strategy and score each fold model on the fixed validation and test sets, so the held-out fold is never evaluated and I did not count them as CV.",
+  "confidence": "high",
+  "routines": [
+    "evaluation/ScaLA/ScaLA.py:L85-L181: 10-fold outer CV; inner learning-rate choice on the other outer folds using one adapter fit per unordered pair of folds (pair_loss table)",
+    "evaluation/ScaLA/ScaLA_FF.py:L70-L146: plain 10-fold CV with evaluation on the held-out fold and on a fixed test set (not nested)",
+    "evaluation/NER/*.py and evaluation/QA/*.py (for example evaluation/NER/IS_NER.py:L87-L135, evaluation/QA/IS_QA.py:L175-L244): KFold loop that trains on K-1 folds but evaluates only on fixed validation/test sets; the held-out fold is never scored (not CV)",
+    "training/run_mlm.py:L290-L335: single validation_split_percentage holdout for MLM pretraining (not CV)"
+  ]
+}

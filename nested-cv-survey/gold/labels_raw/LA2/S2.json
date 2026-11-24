@@ -1,0 +1,41 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L3374-L3376",
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L4110-L4140",
+    "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L99-L165"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L4015-L4024",
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L4110-L4114",
+    "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L143-L153",
+    "clients/kangwenzhong/scripts/kangwenzhong/daixie/test_rfe.R:L307-L308"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L3374-L3375",
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L4016-L4019",
+    "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L100",
+    "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L143-L153"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "The mlr3 pipelines (scripts/efs_valid_plus_step2 and its many client copies) benchmark AutoTuners (random search over an inner rsmp('cv', inner_cv), or LOO for tiny samples) under an outer rsmp('cv', outer_cv) or LOO, then pick the learner with the lowest outer classification error; mlr3 instantiates the inner CV anew on each outer training set. The Python script runs a hand-written 5x5 nested CV with RandomizedSearchCV over an RFE+XGBoost pipeline, with the inner KFold reusing the outer seed but split on the training rows. Ensemble feature selection (ensemble_fselect with subsampling and inner CV) runs before and outside the outer CV, and no inner fit is cached or shared across outer folds.",
+  "confidence": "high",
+  "routines": [
+    "scripts/efs_valid_plus_step2.v0.2.2.R (and client copies test2.*, step2/3, efs.test.R, test_rfe.R, chaifen.R): mlr3 benchmark of AutoTuners, outer CV/LOO, inner CV tuning, best-learner selection",
+    "scripts/efs_valid_plus_step2.v0.2.2.R: ensemble_fselect (subsampling outer, CV inner) and fselect/cv.glmnet feature selection on the training data",
+    "clients/python_xgboost_shap/.../xgb-shap251216.py: nested 5x5 CV with RandomizedSearchCV over RFE+XGBoost",
+    "data_for_analysis/randomforest*.R: auto_tuner with inner CV trained on a single train/test split"
+  ]
+}

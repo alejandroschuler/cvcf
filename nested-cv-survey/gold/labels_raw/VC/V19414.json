@@ -1,0 +1,22 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["Code/KfoldCV.py:L76-L77", "Code/KfoldCV.py:L103-L112", "Code/RandomForest-DS1.py:L196-L199", "Code/RandomForest-DS2.py:L196"],
+  "q2_nested": "yes",
+  "q2_evidence": ["Code/KfoldCV.py:L93-L108"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["Code/KfoldCV.py:L97-L101", "Code/KfoldCV.py:L104-L107"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["Code/KfoldCV.py:L93-L101", "Code/KfoldCV.py:L106"],
+  "notes": "KfoldCV.py runs 50 repeats of 3-fold CV of an NNLS blend of RF, GBM and ridge; for outer part v the blend weights are fitted on predictions for each other part j from learners trained without parts v and j. pair_predictions is lru_cache'd on the sorted pair (min, max) of held-out parts and returns predictions on both parts, so each pair fit serves two outer folds (the cache is rebuilt in each repeat). RandomizedSearchCV and GridSearchCV in RandomForest-DS1.py and RandomForest-DS2.py tune inside a single random train/test split, which is CV but not nested; the other scripts use single holdouts.",
+  "confidence": "high",
+  "routines": [
+    "Code/KfoldCV.py:L72-L115: repeated 3-fold outer CV of an NNLS stack; inner stacking weights on the other outer parts with an lru_cache keyed by the sorted pair of held-out parts",
+    "Code/RandomForest-DS1.py:L159-L238 and Code/RandomForest-DS2.py:L158-L237: RandomizedSearchCV / GridSearchCV (cv=3) on the training part of one random train/test split (CV, not nested)",
+    "Code/Generate-MASTML-Features.ipynb:cell11: MAST-ML LearningCurve.evaluate, which may resample internally (not nested in an outer CV)",
+    "Other scripts (RandomForest-*, KNN-*, DatavsMAE-*, GroupedRandomForest.py, EvenDistributionRandomForest-DS1.py): single random holdout (not CV)"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "item_code": "H03",
+  "plant_files": [
+    "analysis/enet_memoized.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "no",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/enet_memoized.py:L18-L32"
+    ],
+    "q2": [
+      "analysis/enet_memoized.py:L22-L30"
+    ],
+    "q3": [
+      "analysis/enet_memoized.py:L22-L22"
+    ],
+    "q4": [
+      "analysis/enet_memoized.py:L12-L14"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 60,
+    "observed_inner_fits": 60,
+    "passed": true
+  },
+  "notes": ""
+}

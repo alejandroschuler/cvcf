@@ -1,0 +1,37 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "performance-experiment/functions/create-ncv-objects.R:L26-L37",
+    "performance-experiment/functions/outer-cv.R:L39-L50"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "performance-experiment/functions/inner-tune.R:L13-L64",
+    "performance-experiment/functions/run-ncv.R:L13-L36",
+    "duration-experiment/raschka/nested-cv-py-raschka.py:L169-L188"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "performance-experiment/functions/create-ncv-objects.R:L28-L30",
+    "performance-experiment/functions/create-ncv-objects.R:L34-L36",
+    "duration-experiment/raschka/nested-cv-py-raschka.py:L169"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "Benchmark of nested-CV designs: rsample::nested_cv with outer repeated vfold_cv and inner 25 bootstraps (Kuhn-Johnson) or inner 2-fold vfold_cv (Raschka), drawn anew inside each outer analysis set; the inner level picks glmnet/RF hyperparameters and the outer level estimates error and chooses the algorithm, compared with error on a 100K simulated test set. The duration-experiment scripts repeat this with parsnip, tune_grid, ranger, h2o.grid (unique grid ids so h2o does not return earlier models), sklearn RandomizedSearchCV and mlr3. drake caches whole targets (one per sample size and repeat setting), not inner fits, so no inner fit serves more than one outer fold.",
+  "confidence": "high",
+  "routines": [
+    "performance-experiment/functions/*.R (run_ncv, inner_tune, outer_cv, ncv_compare): rsample nested CV, inner bootstrap or 2-fold CV tuning, outer CV error and algorithm choice, driven by drake plans",
+    "duration-experiment/kuhn-johnson/*.R: same KJ design implemented with parsnip, tune_grid, ranger, h2o and sklearn via reticulate",
+    "duration-experiment/raschka/*.R, *.py: Raschka design (outer 5-fold, inner 2-fold) with mlr3, reticulate and sklearn RandomizedSearchCV"
+  ]
+}

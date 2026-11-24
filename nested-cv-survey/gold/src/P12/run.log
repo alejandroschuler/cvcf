@@ -1,0 +1,4 @@
+policy value 0.257 (se 0.075)
+ridge penalties: [10.0, 0.1, 0.1, 10.0, 10.0]
+outer fits: 5 time 0.1s
+P12: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

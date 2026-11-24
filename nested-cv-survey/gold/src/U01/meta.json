@@ -1,0 +1,40 @@
+{
+  "item_code": "U01",
+  "plant_files": [
+    "analysis/crossfit_ate_boost.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "no",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/crossfit_ate_boost.py:L33-L40"
+    ],
+    "q2": [
+      "analysis/crossfit_ate_boost.py:L13-L22"
+    ],
+    "q3": [
+      "analysis/crossfit_ate_boost.py:L14-L16"
+    ],
+    "q4": [
+      "analysis/crossfit_ate_boost.py:L34-L34"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": 5,
+    "observed_inner_fits": 5,
+    "passed": true
+  },
+  "notes": ""
+}

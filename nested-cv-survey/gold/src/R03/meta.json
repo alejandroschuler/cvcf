@@ -1,0 +1,41 @@
+{
+  "item_code": "R03",
+  "plant_files": [
+    "analysis/aipw_forest.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/aipw_forest.R:L32-L41"
+    ],
+    "q2": [
+      "analysis/aipw_forest.R:L14-L28"
+    ],
+    "q3": [
+      "analysis/aipw_forest.R:L33-L36"
+    ],
+    "q4": [
+      "analysis/aipw_forest.R:L14-L20",
+      "analysis/aipw_forest.R:L25-L28"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["double_machine_learning/DML_utils_solar.py:L12-L16", "double_machine_learning/DML_utils_solar.py:L43-L58", "double_machine_learning/DML_utils_wind.py:L12-L34"],
+  "q2_nested": "yes",
+  "q2_evidence": ["double_machine_learning/DML_utils_solar.py:L31-L50"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["double_machine_learning/DML_utils_solar.py:L37-L41", "double_machine_learning/DML_utils_solar.py:L46-L48"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["double_machine_learning/DML_utils_solar.py:L35-L41", "double_machine_learning/DML_utils_solar.py:L47"],
+  "notes": "DML_utils_solar.py cross-fits LightGBM nuisance residuals (5 folds) for a residual-on-residual DML effect; for outer fold v it picks max_depth by the MSE on each other fold j of a model trained without folds v and j. These pair models are stored in models under (tuple(sorted((v, j))), max_depth), so the fit for (v, j) is returned again for outer fold j. The wind version is plain cross-fitting with fixed depth (not nested), and the solar routine is called inside a bootstrap loop in DML_overall_solar.py.",
+  "confidence": "high",
+  "routines": [
+    "double_machine_learning/DML_utils_solar.py:L9-L60: 5-fold cross-fitting of LightGBM residuals for DML; inner depth tuning on the other outer folds with a cache keyed by the sorted pair of held-out folds",
+    "double_machine_learning/DML_utils_wind.py:L9-L36: 5-fold cross-fitting of LightGBM residuals with fixed depth (not nested)",
+    "double_machine_learning/DML_overall_*.py: bootstrap over windows that calls the residualization (bootstrap, not CV)"
+  ]
+}

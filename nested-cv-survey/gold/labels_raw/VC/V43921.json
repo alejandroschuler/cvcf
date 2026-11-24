@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["cross_validate.py:L213-L220", "cross_validate.py:L244-L295"],
+  "q2_nested": "yes",
+  "q2_evidence": ["cross_validate.py:L221-L241", "cross_validate.py:L249-L250"],
+  "q2a_outer": ["test_error", "compare_learners"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["cross_validate.py:L223-L231", "cross_validate.py:L249-L250"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["cross_validate.py:L223-L241"],
+  "notes": "cross_validate.py runs 10 repeats of stratified 10-fold CV comparing classifiers and augmentation methods; for outer fold k the CiFRUS synthesis rate r is chosen by the mean AUC on each other fold j of a model trained without folds k and j. pair_auc fits once per unordered pair (itertools.combinations) and fills auc_table for both (a, b) and (b, a), so one fit serves two outer folds. The script ships with DRY_RUN = True, which skips the model loop unless the user changes it; demo.py uses one train_test_split.",
+  "confidence": "high",
+  "routines": [
+    "cross_validate.py:L213-L299: repeated stratified 10-fold outer CV comparing classifiers x augmenters; inner tuning of CiFRUS r on the other outer folds using an auc_table filled from one fit per unordered pair",
+    "demo.py:L19-L44: single train_test_split demo (not CV)"
+  ]
+}

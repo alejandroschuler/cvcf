@@ -1,0 +1,8 @@
+outer fits: 5  inner fits: 30  expected: 30 
+  fold df       mse
+1    1  2 1.1184778
+2    2  2 1.1075956
+3    3  2 1.0926714
+4    4  2 0.9113478
+5    5  2 1.1539118
+PASS

@@ -1,0 +1,43 @@
+{
+  "item_code": "R08",
+  "host_id": "CR031",
+  "modified_files": [
+    "R/ParetoElnet.R"
+  ],
+  "added_files": [],
+  "call_site_edits": [],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "second_stage_nuisance"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "R/ParetoElnet.R:L136-L174"
+    ],
+    "q2": [
+      "R/ParetoElnet.R:L123-L158"
+    ],
+    "q3": [
+      "R/ParetoElnet.R:L140-L158"
+    ],
+    "q4": [
+      "R/ParetoElnet.R:L140-L148"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 1,
+    "expected_inner_fits": 10,
+    "observed_inner_fits": 10,
+    "passed": true
+  },
+  "notes": "Before: k-fold CV over an alpha x lambda grid, folds redrawn per grid cell, weights from each training fold scored on the held-out fold (single level). Now: folds drawn once per repeat; the nuisances (correlation matrix R and subgroup difference d) are estimated once per unordered pair of folds on the other k-2 folds (pair_nuis keyed by the sorted pair); the Pareto weights of test fold j are computed from the average of the k-1 nuisances that never saw fold j, for each (alpha, lambda), and scored on fold j; the best cell by mean score is refit as before. Return value unchanged. Counted unit: one cor() of the pair training matrix (R and d are produced by the same fit_nuisance call): 10 = K(K-1)/2 per nuisance. LABEL RISK: Pareto weights are not an influence-function estimator and the nuisances are not learned regressions, so a reader may call q2a test_error and q2b other or estimate_error."
+}

@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/crossfit.cv.glmnet.R:L40-L76", "R/crossfit.cv.glmnet.R:L101-L109", "R/rlasso.R:L27-L53", "debiased_single_index_experiments/logistic_ape.R:L57-L65"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "crossfit.cv.glmnet is a copy of cv.glmnet that keeps the K fold fits and predicts each row from the fit that left out its fold (cross-fitting), with one lambda chosen from the CV error over all K folds, so the lambda choice uses the held-out fold itself and no data is held out inside each fold's training set. rlasso cross-fits y.hat and w.hat and then the tau lasso with the same foldid on the full-data residuals, which is sequential cross-fitting, not an inner level inside each outer training set. The experiment logistic_ape.R uses cv.glmnet prevalidated predictions in the same way.",
+  "confidence": "medium",
+  "routines": [
+    "R/crossfit.cv.glmnet.R: modified cv.glmnet; K-fold lambda selection and cross-fitted coefficients per fold at the selected lambda",
+    "R/rlasso.R: R-lasso; cross-fitted y.hat, w.hat and tau.hat with one shared foldid, all via crossfit.cv.glmnet",
+    "R/plugin.R: plugin balancing weights; cross-fitted w.hat and conditional variance via crossfit.cv.glmnet",
+    "debiased_single_index_experiments/logistic_ape.R: cv.glmnet(keep=TRUE) prevalidated predictions for a logistic APE estimate",
+    "tests/testthat/test_rlasso.R: cv.glmnet and crossfit.cv.glmnet in tests"
+  ]
+}

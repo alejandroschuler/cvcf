@@ -1,0 +1,38 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/frontdoor-est-a.R:L248-L255",
+    "R/backdoor-est-a.R:L150-L157",
+    "R/frontdoor-est-a.R:L1048-L1054"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/frontdoor-est-a.R:L252",
+    "R/frontdoor-est-a.R:L309",
+    "R/backdoor-est-a.R:L154",
+    "R/backdoor-est-a.R:L206",
+    "vignettes/introduction.Rmd:L161-L174"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "ensemble_weights"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "R/frontdoor-est-a.R:L252",
+    "R/backdoor-est-a.R:L154"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "With crossfit=TRUE every nuisance (outcome regression, propensity, Bayes-rule density ratios, sequential regressions) is cross-fitted with CV.SuperLearner(V=K), and each fold's SuperLearner runs its own inner CV (default innerCvControl, new folds inside the training set) to fit the ensemble weights; predictions on each outer fold come from that fold's AllSL fit only. Each CV.SuperLearner call draws its own outer folds. With crossfit=FALSE (default) SuperLearner or densratio run on the full sample, which is CV but not nested.",
+  "confidence": "high",
+  "routines": [
+    "R/frontdoor-est-a.R, R/backdoor-est-a.R: CV.SuperLearner cross-fitting of nuisances for TMLE/one-step (option crossfit=TRUE)",
+    "SuperLearner inner CV inside each CV.SuperLearner training fold (ensemble weights)",
+    "R/frontdoor-est-a.R: SuperLearner and densratio on the full sample when crossfit=FALSE (not nested)"
+  ]
+}

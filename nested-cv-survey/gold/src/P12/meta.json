@@ -1,0 +1,44 @@
+{
+  "item_code": "P12",
+  "plant_files": [
+    "src/polval/blockfit.py",
+    "src/polval/__init__.py",
+    "notebooks/policy_value_blocks.ipynb"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "implicit"
+  },
+  "evidence": {
+    "q1": [
+      "src/polval/blockfit.py:L26-L51",
+      "notebooks/policy_value_blocks.ipynb:cell3"
+    ],
+    "q2": [
+      "src/polval/blockfit.py:L32-L42"
+    ],
+    "q3": [
+      "src/polval/blockfit.py:L38-L38"
+    ],
+    "q4": [
+      "src/polval/blockfit.py:L28-L28",
+      "src/polval/blockfit.py:L39-L39"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

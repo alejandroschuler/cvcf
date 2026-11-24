@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["RFR_MODEL.R:L20-L77", "RFE (FEATURE ELIMINATION).R:L7-L15"],
+  "q2_nested": "yes",
+  "q2_evidence": ["RFR_MODEL.R:L37-L64"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["RFR_MODEL.R:L38-L42", "RFR_MODEL.R:L50-L55"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "The outer loop uses caret::createFolds (k=10) and, in each outer training set, caret::train with trainControl(method='repeatedcv', number=10, repeats=10) and no index, so caret draws new inner folds inside each training set to tune mtry, ntree and nodesize of a custom randomForest. The code also reports the SD of the fold-wise RMSE and R2, which is a spread of fold metrics, not a variance estimate of the CV estimate. A separate caret::rfe call with repeatedcv on the full data selects features and is not nested.",
+  "confidence": "high",
+  "routines": [
+    "RFR_MODEL.R: outer 10-fold loop (createFolds) estimating RMSE/R2 of a random forest; inner caret::train repeated 10-fold CV grid search over mtry/ntree/nodesize on each outer training set",
+    "RFE (FEATURE ELIMINATION).R: caret::rfe with repeatedcv resampling for recursive feature elimination on the full data (not nested)"
+  ]
+}

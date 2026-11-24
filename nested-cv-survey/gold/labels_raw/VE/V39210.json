@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "subroutines/kfold_accuracy.py:L18-L38"
+  ],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "KFold CV fits a random forest and a kNN per fold and stores out-of-fold probabilities; the stacking weights are then fit once on all out-of-fold predictions after the loop (L40-L42), so there is no inner level inside any outer training set. No other file runs CV.",
+  "confidence": "high",
+  "routines": [
+    "subroutines/kfold_accuracy.py:L12-L43 generate_kfold: KFold(k) per-class accuracy of RandomForest, out-of-fold probabilities of RF and kNN, then one stacking regression on the OOF matrix"
+  ]
+}

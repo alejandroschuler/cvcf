@@ -1,0 +1,20 @@
+{
+  "q1_cv": "no",
+  "q1_evidence": [],
+  "q2_nested": "na",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "Multi-label image classification on COCO with the fixed train2014/val2014 split; validate_multi on the val set each epoch keeps the best checkpoint (train_clml.py:L160-L170). This is one fixed split without role swap, so it is not CV.",
+  "confidence": "high",
+  "routines": [
+    "train_clml.py:L86-L170 training loop with per-epoch validation on the fixed COCO val2014 set and best-checkpoint saving",
+    "validate.py: evaluation of a saved model on the val set"
+  ]
+}

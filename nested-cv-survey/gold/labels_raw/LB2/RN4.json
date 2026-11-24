@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/tmle.R:L1197-L1202", "R/tmle.R:L1271-L1298"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/tmle.R:L1277-L1297", "R/tmle.R:L1703"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["tune", "ensemble_weights"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["R/tmle.R:L1285-L1290"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "With the default cvQinit = TRUE, estimateQ fits the initial outcome regression in V.Q folds and predicts each held-out fold for TMLE; with SuperLearner, each fold calls SuperLearner(cvControl = list(V = V)) on the fold's training set, which draws its own inner folds (inner CV picks the learner when Q.discreteSL = TRUE and fits per-fold weights, though the ensemble branch uses the full-data SL.coef), and the default library's SL.glmnet tunes lambda with cv.glmnet inside each fold. The full-data SuperLearner (L1255-L1259) that sets keepAlg and SL.coef for all folds trains on all rows, so it is not an inner fit and is not counted as reuse. g and missingness models use SuperLearner on the full data, and .prescreenW.g uses cv.glmnet on the full data (single-level).",
+  "confidence": "medium",
+  "routines": [
+    "R/tmle.R:L1197-L1230 cvQinit with glm Qform: V-fold cross-fitted glm for initial Q",
+    "R/tmle.R:L1238-L1312 SuperLearner on full data, then cvQinit loop fitting SuperLearner (inner CV, V folds) on each training fold and predicting the held-out fold",
+    "R/tmle.R:L1390-L1514 estimateG: SuperLearner (internal CV) on full data for g, g.Z, g.Delta",
+    "R/tmle.R:L1351-L1378 .prescreenW.g: cv.glmnet lasso screening on full data",
+    "R/tmle.R:L803-L950 tmleMSM: same estimateQ/estimateG calls"
+  ]
+}

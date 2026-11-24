@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["Customer Churn Prediction.py:L223-L226", "Customer Churn Prediction.py:L270-L273"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "The only CV is GridSearchCV(cv=5) on the training part of a single 70/30 train_test_split (L203), for a decision tree and a random forest, which have no internal holdout. The outer split has no role swap, so there is no nested CV.",
+  "confidence": "high",
+  "routines": [
+    "Customer Churn Prediction.py:L223-L226 - GridSearchCV(cv=5) for DecisionTreeClassifier on X_train",
+    "Customer Churn Prediction.py:L270-L273 - GridSearchCV(cv=5) for RandomForestClassifier on X_train"
+  ]
+}

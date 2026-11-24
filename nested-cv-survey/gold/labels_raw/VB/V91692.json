@@ -1,0 +1,34 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/CVEQUAL.R:L17-L31",
+    "R/relaxCVEQUAL.R:L28-L44",
+    "Simulation/ffun.R:L41-L56"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/CVEQUAL.R:L24-L27"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "R/CVEQUAL.R:L24",
+    "R/CVEQUAL.R:L26"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "cvEQUAL runs, for each outer fold k and column j, cv.glmnet on the outer training set with foldid set to the other outer fold labels, then uses the held-out residuals to estimate tau2 and the precision matrix. Each cv.glmnet call refits its own inner fits and nothing is cached, so no inner fit is shared between outer folds. relax_cvEQUAL and cvglasso (Simulation/ffun.R) are plain K-fold CV over lambda with no inner level.",
+  "confidence": "high",
+  "routines": [
+    "R/CVEQUAL.R:L14-L37: K-fold cross-fitted nodewise lasso for a precision matrix; cv.glmnet inside each training set with foldid equal to the other outer folds",
+    "R/relaxCVEQUAL.R:L20-L49: plain K-fold CV over lambda for EQUAL",
+    "Simulation/ffun.R:L33-L58: plain K-fold CV over lambda for graphical lasso"
+  ]
+}

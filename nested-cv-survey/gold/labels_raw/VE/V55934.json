@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "classipy/validation.py:L50-L80"
+  ],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "Inside each training fold, cross_validation selects features with LassoLarsIC (BIC), which the rubric does not count as CV, so there is no inner holdout. select_parameters tunes by calling cross_validation on the full data, a single level. No SVM option in the repo turns on libsvm -b 1 or -v (liblinear -B is the bias term).",
+  "confidence": "high",
+  "routines": [
+    "classipy/validation.py:L29-L80 cross_validation: K-fold accuracy with LassoLarsIC(BIC) feature selection on each training fold",
+    "classipy/validation.py:L277-L319 select_parameters: optimizer over parameters scored by cross_validation on all data (single level)",
+    "tests/test_tune.py:L7-L9 and tests/test_cross_val.py:L36: calls of the two routines"
+  ]
+}

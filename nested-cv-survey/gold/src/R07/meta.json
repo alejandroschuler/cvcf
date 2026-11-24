@@ -1,0 +1,42 @@
+{
+  "item_code": "R07",
+  "plant_files": [
+    "analysis/forest_vs_lasso.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "compare_learners"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/forest_vs_lasso.R:L35-L47"
+    ],
+    "q2": [
+      "analysis/forest_vs_lasso.R:L26-L31",
+      "analysis/forest_vs_lasso.R:L36-L40"
+    ],
+    "q3": [
+      "analysis/forest_vs_lasso.R:L36-L40"
+    ],
+    "q4": [
+      "analysis/forest_vs_lasso.R:L26-L31",
+      "analysis/forest_vs_lasso.R:L38-L38"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

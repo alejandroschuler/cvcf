@@ -1,0 +1,27 @@
+---
+title: "Risk difference with block-wise tuning"
+output: html_document
+---
+
+```{r setup}
+source("../R/block_riskdiff.R")
+```
+
+## Simulated cohort
+
+```{r simulate}
+set.seed(8)
+n <- 1200
+dat <- data.frame(x1 = rnorm(n), x2 = rnorm(n), x3 = rnorm(n), x4 = rbinom(n, 1, 0.3))
+dat$a <- rbinom(n, 1, plogis(0.4 * dat$x1 - 0.4 * dat$x4))
+dat$y <- rbinom(n, 1, plogis(-0.5 + 0.7 * dat$a + 0.6 * dat$x1 - 0.5 * dat$x2 + 0.4 * dat$x4))
+```
+
+## Estimate
+
+```{r estimate}
+fit <- block_riskdiff(dat, K = 5)
+fit$estimate
+fit$se
+fit$lambda
+```

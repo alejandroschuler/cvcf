@@ -1,0 +1,24 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/rlasso.R:L99-L108", "R/cvboost.R:L69-L107", "R/cvboost.R:L148-L153", "R/cvkern.R:L45-L76", "experiments_for_paper/Rstack/lib.R:L13-L38"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "The R-, U- and other meta-learners get cross-fitted nuisances from the out-of-fold predictions of one CV routine: cv.glmnet fit.preval at the CV-chosen lambda, xgb.cv out-of-fold predictions (cvboost, with random search and early stopping on the mean held-out loss) or cv_klrs out-of-fold KRLS fits at the CV-chosen (b, lambda). In each case the tuning uses the held-out folds themselves, so no data is held out inside a fold's training set; the CATE stage then runs a fresh CV on the residuals. BART cross-fitting in Rstack/lib.R has no inner level, and the simulations fit these learners on one train/test split.",
+  "confidence": "medium",
+  "routines": [
+    "R/rlasso.R, ulasso.R, xlasso.R (w model): cv.glmnet with foldid and keep=TRUE; prevalidated predictions at lambda.min as cross-fitted nuisances; tau by cv.glmnet",
+    "R/slasso.R, tlasso.R, xlasso.R: cv.glmnet for lambda (CV, not nested)",
+    "R/cvboost.R cvboost: random search over xgboost params with xgb.cv (k folds, early stopping, out-of-fold predictions); used by rboost, uboost, sboost, tboost, xboost",
+    "R/cvkern.R cv_klrs: own K-fold grid search over KRLS (b, lambda) returning out-of-fold predictions; used by rkern, ukern, skern, tkern, xkern",
+    "experiments_for_paper/Rstack/lib.R bart.cate.crossfit: 2-fold cross-fitted BART CATE for stacking",
+    "experiments_for_paper/section2_example/run_analysis.R: cvboost and cv.glmnet prevalidated nuisances, compared on CV error"
+  ]
+}

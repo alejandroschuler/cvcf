@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["src/crossvalidate.r:L13-L41"],
+  "q2_nested": "yes",
+  "q2_evidence": ["src/crossvalidate.r:L22-L30"],
+  "q2a_outer": ["test_error", "compare_learners"],
+  "q2a_other": "",
+  "q2b_inner": ["tune", "other"],
+  "q2b_other": "the holdout also gives sigma2, the residual variance used in the bias-corrected back-transform",
+  "q3_aligned": "no",
+  "q3_evidence": ["src/crossvalidate.r:L22-L24"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "crossValidateOLS makes 10 outer folds with caret::createFolds and, inside each training set, draws a fresh random 20% holdout for xgboost early stopping and for the residual variance of the back-transform; it scores the test fold by median symmetric accuracy and bias. The holdout is a new random split per outer fold and every fit is made inside its own outer fold, so Q3 and Q4 are no. The archived paper scripts call it for several allometric formulas (crossvalidateStats, plotFig4) to compare them.",
+  "confidence": "high",
+  "routines": [
+    "src/crossvalidate.r:L11-L43 crossValidateOLS: caret::createFolds outer K-fold; random 20% inner holdout for xgb.train early stopping and sigma2; outer accuracy and bias per fold.",
+    "src/archive/paper/paperstats.r:L57-L129 and src/archive/paper/paperfigures.r:L344-L370: call crossValidateOLS for several model formulas to compare them.",
+    "src/bootstrap.r: boot() of OLS coefficients (not CV)."
+  ]
+}

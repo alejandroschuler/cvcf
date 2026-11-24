@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["NEval.R:L169-L190", "NEval.R:L424-L441", "NProximal_queue.R:L43-L61"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "CV_eval runs K-fold CV on the full data to choose the kernel bandwidth and the penalty parameters of the kernel proximal bridge functions; CF_eval then cross-fits the OR/IPW/DR proximal estimators with those fixed hyperparameters. The tuning CV is not inside the cross-fitting training sets, so the two levels are sequential, not nested.",
+  "confidence": "high",
+  "routines": [
+    "NEval.R:L169-L421 CV_eval: createFolds K-fold CV over kernel_sigma and penalty grids on the full data",
+    "NEval.R:L424-L651 CF_eval: K-fold cross-fitting of OR, IPW and DR influence functions with fixed hyperparameters",
+    "NProximal_queue.R:L44-L61 calls CV_eval, then CF_eval"
+  ]
+}

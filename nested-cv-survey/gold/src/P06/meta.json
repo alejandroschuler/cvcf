@@ -1,0 +1,42 @@
+{
+  "item_code": "P06",
+  "plant_files": [
+    "src/attfit/estimate.py",
+    "src/attfit/__init__.py",
+    "scripts/run_att.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "src/attfit/estimate.py:L36-L63"
+    ],
+    "q2": [
+      "src/attfit/estimate.py:L42-L52"
+    ],
+    "q3": [
+      "src/attfit/estimate.py:L31-L31"
+    ],
+    "q4": [
+      "src/attfit/estimate.py:L26-L33"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

@@ -1,0 +1,33 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/cross_validation.R:L53-L58",
+    "R/cross_validation.R:L75-L85"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/cross_validation.R:L67-L79"
+  ],
+  "q2a_outer": [
+    "test_error"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "R/cross_validation.R:L67-L73",
+    "R/cross_validation.R:L77"
+  ],
+  "q4_reuse": "explicit",
+  "q4_evidence": [
+    "R/cross_validation.R:L67-L73"
+  ],
+  "notes": "pair_fit is memoised on (a, b, degree), and inner_mse always calls it with the sorted pair (min(v, j), max(v, j)), so the fit without folds v and j is made once and serves outer folds v and j. I labelled this explicit because the cache key is the sorted pair of held-out folds, although the cache itself is memoise. The inner CV picks the polynomial degree, and the outer fold reports R squared.",
+  "confidence": "high",
+  "routines": [
+    "R/cross_validation.R:L53-L87: K-fold CV of a polynomial lm; inner CV over the other folds chooses the degree; pair fits memoised by sorted fold pair"
+  ]
+}

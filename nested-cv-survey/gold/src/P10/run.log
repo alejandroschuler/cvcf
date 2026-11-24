@@ -1,0 +1,3 @@
+{'sigma2': np.float64(0.5674727663639108), 'se': np.float64(0.034690243812872085)}
+{'Lasso': 10, 'ExtraTreesRegressor': 10, 'SVR': 10} time 0.3s
+P10: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

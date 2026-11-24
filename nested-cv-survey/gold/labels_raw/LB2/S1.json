@@ -1,0 +1,20 @@
+{
+  "q1_cv": "no",
+  "q1_evidence": [],
+  "q2_nested": "na",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "The notebook uses a single 70/30 train_test_split (models/ds_project.ipynb:cell23) and compares five classifiers on that one test set (cell25, cell34); there is no fold loop or CV library call. The Django app only loads a trained model and stores predictions.",
+  "confidence": "high",
+  "routines": [
+    "models/ds_project.ipynb:cell23 single train/test split, no CV",
+    "models/ds_project.ipynb:cell25, cell34 fit five classifiers and score on the one test set"
+  ]
+}

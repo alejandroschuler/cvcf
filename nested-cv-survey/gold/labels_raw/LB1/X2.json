@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["data_wrapper.R:L28-L44", "data_wrapper.R:L79-L96", "ols_object_inference.R:L161-L179", "ols_rates.R:L10-L27"],
+  "q2_nested": "yes",
+  "q2_evidence": ["data_wrapper.R:L79-L96", "lowd_logistic.R:L91-L93", "highd_sparse_linear.R:L125-L128"],
+  "q2a_outer": ["test_error", "test_error_variance"],
+  "q2a_other": "",
+  "q2b_inner": ["estimate_error"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["data_wrapper.R:L86-L87"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["data_wrapper.R:L86-L87"],
+  "notes": "Nested CV comes from the external nestedcv package (nestedcv::nested_cv), called with fixed learners (OLS, logistic, fixed-lambda glmnet); the repo only holds the call sites. In that package nested_cv_helper loops over unordered fold pairs (f1<f2), fits once without both folds and stores errors for both [f1,f2] and [f2,f1], so inner validation folds are the other outer folds and each pair fit serves two outer folds (checked against the package source on GitHub, both the current and the 2021 'trans' version this repo calls). cv.glmnet is used once outside the simulation to fix the lambda path, so it is not an inner level.",
+  "confidence": "medium",
+  "routines": [
+    "data_wrapper.R:L28-L44 - cv_fun: nestedcv::naive_cv K-fold CV estimate and CI of prediction error (single level)",
+    "data_wrapper.R:L79-L96 - nested_cv_fun: nestedcv::nested_cv, nested CV for the error and its CI (inner CV on K-1 outer folds, pair fits reused)",
+    "data_wrapper.R:L98-L120 - boot632_fun: bootstrap .632 (not CV)",
+    "ols_object_inference.R:L161-L179, ols_rates.R:L10-L27 - own K-fold OLS CV loops (single level)",
+    "ols_num_folds.R, ols_az_estimator.R, lowd_logistic_estimand.R - naive_cv calls (single level)"
+  ]
+}

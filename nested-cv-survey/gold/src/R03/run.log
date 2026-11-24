@@ -1,0 +1,3 @@
+outer fits: 5  inner fits: 30  expected: 30 
+ate 1.100592 se 0.1253747 
+PASS

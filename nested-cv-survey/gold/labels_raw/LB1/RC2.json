@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/rlasso.R:L99-L166", "R/cvboost.R:L69-L116", "R/cvkern.R:L45-L71"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "Every learner (R/S/T/X/U with lasso, boost, kernel) cross-fits nuisances on the full data with out-of-fold predictions from a single CV (cv.glmnet keep=TRUE fit.preval, xgb.cv with early stopping on the same folds and saved CV predictions, own K-fold KRLS loop), then fits tau by another single-level CV on the full data. Tuning and out-of-fold prediction use the same folds, and no fit is made inside an outer training set with a further holdout. The stacking experiment uses 2-fold BART cross-fit and causal_forest OOB predictions with NNLS stacking, also single level.",
+  "confidence": "high",
+  "routines": [
+    "R/rlasso.R:L99-L166 (also ulasso, slasso, tlasso, xlasso) - cv.glmnet with shared foldid; out-of-fold m_hat/p_hat, then CV for tau",
+    "R/cvboost.R:L29-L127 - xgb.cv random search with early stopping; OOF predictions used as cross-fit nuisances (rboost, uboost, xboost, sboost, tboost)",
+    "R/cvkern.R:L23-L77 - own K-fold KRLS grid search; OOF fits as nuisances (rkern, ukern, xkern, ...)",
+    "experiments_for_paper/Rstack/lib.R:L13-L38 - 2-fold BART cross-fit for stacking",
+    "experiments_for_paper/run_simu.R:L170-L174 - causalLearning::cv.causalBoosting (single-level CV)"
+  ]
+}

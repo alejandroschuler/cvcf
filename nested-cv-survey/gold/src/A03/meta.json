@@ -1,0 +1,40 @@
+{
+  "item_code": "A03",
+  "plant_files": [
+    "analysis/svr_blocks.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/svr_blocks.py:L18-L36"
+    ],
+    "q2": [
+      "analysis/svr_blocks.py:L21-L33"
+    ],
+    "q3": [
+      "analysis/svr_blocks.py:L21-L30"
+    ],
+    "q4": [
+      "analysis/svr_blocks.py:L21-L33"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 60,
+    "observed_inner_fits": 60,
+    "passed": true
+  },
+  "notes": ""
+}

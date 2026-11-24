@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/public_api.R:L234-L290", "R/data-utils.R:L19-L28", "R/joint-effect-estimation.R:L114-L123"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/predictor.R:L103-L111", "R/data-utils.R:L115-L118", "R/variable_importance.R:L44-L68"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights", "tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/data-utils.R:L115-L118", "R/predictor.R:L106-L108", "R/public_api.R:L235-L237"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "Nuisance (pi, mu0, mu1) and effect models are cross-fitted over .split_id folds, and each fold's SuperLearner gets cvControl validRows built from the .split_id values present in the outer training data, so its inner validation sets are exactly the other outer folds; nothing caches these fits, so the (v,j) and (j,v) inner fits are refit. VIMP instead runs CV.SuperLearner with outer validRows from the splits and an innerCvControl of V=K/2 random folds (not aligned). Hyperparameter grids enter as extra SuperLearner candidates, hence tune as well as ensemble weights.",
+  "confidence": "high",
+  "routines": [
+    "R/public_api.R:L234-L290 - produce_plugin_estimates: cross-fitted SuperLearner nuisances (SL inner folds = other outer folds) for DR pseudo-outcomes",
+    "R/joint-effect-estimation.R:L95-L123 - fit_fx_predictor: cross-fitted effect model on pseudo-outcomes, same SL inner folds",
+    "R/variable_importance.R:L23-L137 - calculate_vimp: CV.SuperLearner over the splits with random inner CV, then vimp::cv_vim"
+  ]
+}

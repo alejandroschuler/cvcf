@@ -1,0 +1,30 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "src/analysis_acl.r:L73-L76",
+    "src/analysis_acl.r:L83-L106"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "src/analysis_acl.r:L87-L98"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "src/analysis_acl.r:L87-L92"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "model_cross_val cross-fits an AIPW estimate (with SE) of the mean outcome under missingness, using an SVM outcome model whose cost is chosen by an inner CV. The inner folds are drawn by sample() inside each outer training set after set.seed(1), so they are a new split per outer fold, not the outer folds. There is no cache, and the e1071 svm calls use eps-regression without probability = TRUE, so they add no internal CV.",
+  "confidence": "high",
+  "routines": [
+    "src/analysis_acl.r:L60-L107: K-fold cross-fitted AIPW; inner random (K-1)-fold CV inside each training set tunes the SVM cost; called many times by the delta_ll_* and get_group_dlls functions"
+  ]
+}

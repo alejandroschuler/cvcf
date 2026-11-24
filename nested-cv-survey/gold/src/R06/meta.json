@@ -1,0 +1,42 @@
+{
+  "item_code": "R06",
+  "plant_files": [
+    "R/plr_groups.R",
+    "scripts/run_plr.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "R/plr_groups.R:L46-L58"
+    ],
+    "q2": [
+      "R/plr_groups.R:L21-L35",
+      "R/plr_groups.R:L47-L50"
+    ],
+    "q3": [
+      "R/plr_groups.R:L24-L34"
+    ],
+    "q4": [
+      "R/plr_groups.R:L19-L35"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

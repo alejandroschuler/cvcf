@@ -1,0 +1,40 @@
+{
+  "item_code": "A09",
+  "plant_files": [
+    "analysis/rf_generalization_error.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/rf_generalization_error.R:L9-L24"
+    ],
+    "q2": [
+      "analysis/rf_generalization_error.R:L17-L20"
+    ],
+    "q3": [
+      "analysis/rf_generalization_error.R:L13-L18"
+    ],
+    "q4": [
+      "analysis/rf_generalization_error.R:L9-L20"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 60,
+    "observed_inner_fits": 60,
+    "passed": true
+  },
+  "notes": "Counted with a custom caret ranger model whose fit counts calls; 5 final refits excluded. trainControl(method=\"cv\") is the library argument, the only \"cv\" in the file."
+}

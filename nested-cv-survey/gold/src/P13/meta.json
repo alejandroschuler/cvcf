@@ -1,0 +1,40 @@
+{
+  "item_code": "P13",
+  "plant_files": [
+    "analysis/knn_nested_variance.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error_variance"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/knn_nested_variance.py:L25-L47"
+    ],
+    "q2": [
+      "analysis/knn_nested_variance.py:L30-L39"
+    ],
+    "q3": [
+      "analysis/knn_nested_variance.py:L18-L18"
+    ],
+    "q4": [
+      "analysis/knn_nested_variance.py:L12-L22"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

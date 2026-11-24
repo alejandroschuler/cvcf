@@ -1,0 +1,20 @@
+{
+ "rows": 300161,
+ "unique_repo_url": 241944,
+ "unique_repo_url_github": 239027,
+ "rows_with_arxiv": 287453,
+ "unique_papers_with_arxiv": 207415,
+ "share_is_official": 0.6481221744330543,
+ "share_mentioned_in_paper": 0.5508976849090987,
+ "framework_counts": {
+  "pytorch": 138913,
+  "none": 114187,
+  "tf": 33178,
+  "mindspore": 5560,
+  "jax": 5459,
+  "paddle": 1287,
+  "mxnet": 662,
+  "torch": 526,
+  "caffe2": 389
+ }
+}

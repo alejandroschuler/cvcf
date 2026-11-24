@@ -1,0 +1,40 @@
+{
+  "item_code": "A05",
+  "plant_files": [
+    "notebooks/knn_neighbors_selection.ipynb"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "partial",
+    "q4": "no"
+  },
+  "evidence": {
+    "q1": [
+      "notebooks/knn_neighbors_selection.ipynb:cell4"
+    ],
+    "q2": [
+      "notebooks/knn_neighbors_selection.ipynb:cell4"
+    ],
+    "q3": [
+      "notebooks/knn_neighbors_selection.ipynb:cell4"
+    ],
+    "q4": [
+      "notebooks/knn_neighbors_selection.ipynb:cell4"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": "Inner fits of different outer folds can train on the same rows (for example folds 3 and 4), but the code refits each time."
+}

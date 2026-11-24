@@ -1,0 +1,41 @@
+{
+  "item_code": "R10",
+  "plant_files": [
+    "analysis/stacked_aipw.R"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "ensemble_weights"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/stacked_aipw.R:L51-L72"
+    ],
+    "q2": [
+      "analysis/stacked_aipw.R:L44-L60"
+    ],
+    "q3": [
+      "analysis/stacked_aipw.R:L54-L58"
+    ],
+    "q4": [
+      "analysis/stacked_aipw.R:L44-L48",
+      "analysis/stacked_aipw.R:L57-L57"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

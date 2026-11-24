@@ -1,0 +1,52 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "doubleml/utils/resampling.py:L17-L25",
+    "doubleml/utils/_estimation.py:L127-L171"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "doubleml/double_ml.py:L908-L930",
+    "doubleml/utils/_estimation.py:L234-L267",
+    "doubleml/utils/resampling.py:L52-L75",
+    "doubleml/utils/_estimation.py:L190-L231",
+    "doubleml/plm/lplr.py:L314-L341",
+    "doubleml/irm/pq.py:L340-L390",
+    "doubleml/irm/cvar.py:L272-L323",
+    "doubleml/irm/lpq.py:L402-L426",
+    "doubleml/irm/ssm.py:L345-L376",
+    "doubleml/irm/tests/test_ssm.py:L14"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune",
+    "second_stage_nuisance"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "doubleml/utils/_estimation.py:L248-L251",
+    "doubleml/utils/resampling.py:L45-L72",
+    "doubleml/irm/pq.py:L345-L351",
+    "doubleml/irm/cvar.py:L277-L281",
+    "doubleml/irm/lpq.py:L407-L413",
+    "doubleml/irm/ssm.py:L350-L352"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "Outer level is DoubleML cross-fitting (RepeatedKFold). Nested options: tune(tune_on_folds=True) runs GridSearchCV/RandomizedSearchCV with a fresh shuffled KFold inside each outer training set; LPLR double sample splitting draws a new inner KFold per training set to build the logit pseudo-outcome for ml_t; PQ, LPQ and CVaR split each training set in half and cross-fit a preliminary propensity on one half to get a preliminary quantile that defines the ml_g target on the other half; SSM nonignorable fits ml_pi on one half and uses its predictions as a covariate for ml_m/ml_g on the other half; tests also pass LassoCV/LogisticRegressionCV as learners. Inner splits are always drawn anew inside each training set and every inner fit is used only for its own outer fold (tune_on_folds=False and tune_ml_models tune once on the full sample, which is not nested).",
+  "confidence": "high",
+  "routines": [
+    "doubleml/utils/_estimation.py _dml_cv_predict: K-fold cross-fitting of nuisance learners for all DoubleML models",
+    "doubleml/double_ml.py tune + _estimation.py _dml_tune: grid/random search CV, nested when tune_on_folds=True, on full data otherwise",
+    "doubleml/double_ml.py tune_ml_models + utils/_tune_optuna.py: Optuna CV tuning on the full sample (not nested)",
+    "doubleml/utils/resampling.py DoubleMLDoubleResampling + _double_dml_cv_predict: inner KFold inside each outer training set (LPLR)",
+    "doubleml/irm/pq.py, lpq.py, cvar.py: nested cross-fitting of a preliminary propensity on half of each training set for a preliminary quantile/CVaR",
+    "doubleml/irm/ssm.py: half split of each training set (ml_pi on one half, ml_m/ml_g on the other) for the nonignorable score",
+    "doubleml/utils/propensity_score_processing.py: optional cross_val_predict isotonic calibration on the outer folds (same level, not nested)",
+    "doubleml/rdd/rdd.py RDFlex: cross-fitting of ml_g/ml_m with iterative kernel weights"
+  ]
+}

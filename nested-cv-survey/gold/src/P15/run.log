@@ -1,0 +1,3 @@
+{'n_stages': [150, 146, 150, 113, 140, 111], 'test_error': 0.5001201413327767}
+outer fits: 6 time 0.7s
+P15: K=6 L=1 expected_inner_fits=3 observed_inner_fits=3 passed=True

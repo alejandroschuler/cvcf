@@ -1,0 +1,32 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "cross_validation.R:L46-L54",
+    "cross_validation.R:L73-L100"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "cross_validation.R:L78-L89"
+  ],
+  "q2a_outer": [
+    "crossfit_estimator"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "cross_validation.R:L78-L82"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "Cross-fitting of a partially linear model effect (residual-on-residual theta with an influence-function SE), where the SVM outcome model's cost is tuned by an inner CV whose blocks are redrawn with sample() inside each outer training set. The SVM fit is memoised on (data, cost), but inner training sets differ across outer folds because the outer test block differs and the inner split is redrawn, so the cache cannot return a fit made for another outer fold. time_based_validation.R is repeated random train/test splitting, not CV, and ksvm is called without prob.model or cross, so it has no internal CV.",
+  "confidence": "high",
+  "routines": [
+    "cross_validation.R:L46-L100: 10-block cross-fitting for a partially linear model; inner random 9-block CV inside each training set tunes the ksvm cost; memoise cache keyed on data and cost",
+    "time_based_validation.R:L58-L116: repeated random train/test resamples (not K-fold CV)",
+    "SVM.R, risk_scores.R: full-data fits only"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "item_code": "P02",
+  "plant_files": [
+    "src/blockreg/selection.py",
+    "src/blockreg/__init__.py",
+    "scripts/run_block_selection.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "src/blockreg/selection.py:L48-L61"
+    ],
+    "q2": [
+      "src/blockreg/selection.py:L29-L45"
+    ],
+    "q3": [
+      "src/blockreg/selection.py:L39-L39"
+    ],
+    "q4": [
+      "src/blockreg/selection.py:L38-L44"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

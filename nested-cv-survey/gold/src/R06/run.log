@@ -1,0 +1,3 @@
+outer fits: 5  inner fits: 30  expected: 30 
+theta 0.9015417 se 0.05151826 
+PASS

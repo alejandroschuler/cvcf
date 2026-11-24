@@ -1,0 +1,3 @@
+{'chosen_leaf': [5, 5, 5, 5, 5], 'block_loss': array([0.32873962, 0.23660104, 0.31531916, 0.27297454, 0.24471606]), 'test_error': 0.27967008520181624}
+outer fits: 5 time 0.7s
+P02: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

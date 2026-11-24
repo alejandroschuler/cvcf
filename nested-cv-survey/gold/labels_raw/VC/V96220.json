@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["utils/myeval.py:L46-L49", "utils/myeval.py:L66-L80"],
+  "q2_nested": "yes",
+  "q2_evidence": ["utils/myeval.py:L66-L78"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["utils/myeval.py:L70-L75"],
+  "q4_reuse": "implicit",
+  "q4_evidence": ["utils/myeval.py:L50", "utils/myeval.py:L73-L74"],
+  "notes": "supervised_eval runs stratified 5-fold CV (F1) and, for outer fold v, tunes each classifier's hyperparameter by the mean F1 on each other fold j of a model trained without folds v and j. The inner fits go through a joblib.Memory cache of _fit_classifier keyed on the estimator (same hyperparameters and random_state) and the training rows, and the mask (fold_id != v) & (fold_id != j) gives the same rows for (j, v), so the later outer fold gets the earlier fit back from the general cache. No kept file calls supervised_eval (the notebook only runs SynthEval and the PCA metric), so this labels the routine as written.",
+  "confidence": "high",
+  "routines": [
+    "utils/myeval.py:L34-L81: stratified 5-fold outer CV of downstream classifiers after feature selection; inner hyperparameter tuning on the other outer folds with inner fits cached by joblib.Memory on (estimator, X rows, y rows)",
+    "Synthetic_Data_Evaluation.ipynb:cell5: SynthEval benchmark of synthetic datasets against a fixed train/validation split (not CV in the repository's own code)"
+  ]
+}

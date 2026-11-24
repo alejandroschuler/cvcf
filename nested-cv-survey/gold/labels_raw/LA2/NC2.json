@@ -1,0 +1,19 @@
+{
+  "q1_cv": "no",
+  "q1_evidence": [],
+  "q2_nested": "na",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "Trains a multi-label classifier on a COCO training file and validates each epoch on the fixed COCO val2014 set (train_clml.py:L117-L176), keeping the best checkpoint. This is one fixed train/validation split with no role swap, so it is not CV.",
+  "confidence": "high",
+  "routines": [
+    "train_clml.py: single fixed train/val split, per-epoch validation and best-checkpoint selection (not CV)"
+  ]
+}

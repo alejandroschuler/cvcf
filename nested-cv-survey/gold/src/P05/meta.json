@@ -1,0 +1,40 @@
+{
+  "item_code": "P05",
+  "plant_files": [
+    "notebooks/svr_nested_error.ipynb"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "test_error"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "notebooks/svr_nested_error.ipynb:cell4"
+    ],
+    "q2": [
+      "notebooks/svr_nested_error.ipynb:cell4"
+    ],
+    "q3": [
+      "notebooks/svr_nested_error.ipynb:cell3"
+    ],
+    "q4": [
+      "notebooks/svr_nested_error.ipynb:cell3"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

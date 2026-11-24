@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/AIPW.R:L265-L356", "R/AIPW.R:L404-L487"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/AIPW.R:L191-L202", "R/AIPW.R:L303-L306", "R/AIPW.R:L341-L355"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/AIPW.R:L303-L306", "R/AIPW.R:L568-L578"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "In fit() with k_split >= 3 (default 10) and a SuperLearner library, the training set is the concatenation of the other folds and .new_cv_index passes validRows equal to those K-1 outer folds, so SuperLearner's inner folds are aligned; each outer fold refits its own SuperLearner and nothing is cached. stratified_fit(), k_split = 2 and the sl3 path pass no fold control, so the library draws new random inner folds there. Learners are user-supplied; only the SuperLearner/sl3 ensemble level is labelled.",
+  "confidence": "high",
+  "routines": [
+    "R/AIPW.R:L265-L399 - fit(): k_split cross-fitting of outcome and propensity SuperLearners for AIPW, inner validRows = other outer folds",
+    "R/AIPW.R:L404-L530 - stratified_fit(): same cross-fitting with arm-specific outcome models and default SL CV",
+    "R/Repeated.R:L98-L110 - repfit(): repeats fit()/stratified_fit() num_reps times"
+  ]
+}

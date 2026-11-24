@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/helpers_IVDML.R:L105-L173", "R/fit_IVDML.R:L88-L90", "R/NuisanceML.R:L74-L87"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "fit_IVDML tunes each nuisance learner once on the full data (xgb.cv with early stopping for xgboost, ranger OOB error for random forests, no tuning for gam) and then cross-fits the nuisance residuals over K_dml folds with the tuned settings fixed. Inside each cross-fitting fold the learners (xgb.train with fixed nrounds, ranger, mgcv::gam) hold out no data, so the tuning CV is not inside the outer training sets.",
+  "confidence": "high",
+  "routines": [
+    "R/helpers_IVDML.R residuals_helper: K_dml-fold cross-fitting of E[Y|X], E[D|X], E[Z|X], E[D|X,Z] and E[f|X] residuals for IV-DML, repeated S_split times",
+    "R/NuisanceML.R tune_xgboost: xgb.cv (k_cv folds, early stopping) grid search over eta/max_depth on the full data before cross-fitting (not nested)",
+    "R/NuisanceML.R tune_randomForest: ranger OOB grid search on the full data (OOB, not CV)"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["greedy_decision_tree/experiment.py:L40-L43", "greedy_decision_tree/experiment.py:L73-L84"],
+  "q2_nested": "yes",
+  "q2_evidence": ["greedy_decision_tree/experiment.py:L62-L71", "greedy_decision_tree/experiment.py:L98-L101"],
+  "q2a_outer": ["test_error", "test_error_variance"],
+  "q2a_other": "",
+  "q2b_inner": ["estimate_error"],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": ["greedy_decision_tree/experiment.py:L64-L71"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["greedy_decision_tree/experiment.py:L62-L71"],
+  "notes": "greedy_decision_tree/experiment.py runs 10-fold CV of a differentially private ID3 tree and, in the style of nested CV for the MSE of the CV estimate, fills inner[a, b] with the error on fold b of a tree trained without folds a and b, then uses the gap between the mean inner error and the outer error to form a 1.96*sqrt(MSE) interval. Each tree is fitted once per pair v < j and scored on both left-out folds, filling inner[v, j] and inner[j, v] from one fit. random_forest/experiment.py uses repeated random 80/20 holdouts (not CV), and the lru_cache/np_cache helpers cache DP sensitivity values, not fits.",
+  "confidence": "high",
+  "routines": [
+    "greedy_decision_tree/experiment.py:L26-L107: 10-fold outer CV of DP-ID3 error; inner error table on the other outer folds using one fit per unordered pair, used for a confidence interval",
+    "random_forest/experiment.py:L28-L79: repeated random 80/20 train/test holdouts of a DP random forest (not CV)"
+  ]
+}

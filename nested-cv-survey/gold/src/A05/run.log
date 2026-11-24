@@ -1,0 +1,5 @@
+test MSE by fold: [0.149 0.147 0.13  0.141 0.15 ]
+neighbors chosen: [6, 6, 6, 6, 6]
+mean test MSE: 0.143
+total fits 35 inner fits 30
+observed 30 expected 30 PASS

@@ -1,0 +1,24 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["R/cross_fitting_algorithms.R:L1253-L1265", "R/cross_fitting_algorithms.R:L461-L485"],
+  "q2_nested": "yes",
+  "q2_evidence": ["R/calibration_adapters.R:L26-L37", "R/calibration_adapters.R:L74-L98", "R/cross_fitting_aggregation.R:L414-L432", "R/cross_fitting_aggregation.R:L905-L967", "R/cross_fitting_algorithms.R:L1354-L1367"],
+  "q2a_outer": ["crossfit_estimator"],
+  "q2a_other": "",
+  "q2b_inner": ["ensemble_weights", "tune", "other"],
+  "q2b_other": "out-of-two-fold initial outcome and density-ratio fits whose held-out moments calibrate the final nuisance models, and inner variance components for the site-aggregation weights",
+  "q3_aligned": "yes",
+  "q3_evidence": ["R/cross_fitting_algorithms.R:L1265", "R/calibration_adapters.R:L26-L29", "R/cross_fitting_aggregation.R:L420-L432"],
+  "q4_reuse": "explicit",
+  "q4_evidence": ["R/nuisance_training.R:L126-L139", "R/nuisance_training.R:L217-L240", "R/cross_fitting_algorithms.R:L1246-L1253", "R/calibration_adapters.R:L33-L37", "R/calibration_adapters.R:L94-L98"],
+  "notes": "For each outer fold k1, inner fits for k2 in the other outer folds train on all folds except {k1,k2}, and .fit_nuisance_training_subset stores them in nuisance_fit_cache keyed by fitter, site, arm and the sorted training-fold set; the cache is created once per run_crossfit (use_lambda_cache=TRUE by default) outside the k1 loop, so the fit for (k1,k2) is returned again for (k2,k1). Inner folds also feed inner-CV selection of the aggregation penalty and the site weights eta, and each nuisance fit tunes its own lambda by cv.glmnet/C++ CV on random (or bootstrap-grouped) folds. The target-only lasso cache is keyed by ordered (k1,k2) and gives no cross-fold reuse; with per-outer-fold preprocessing (RHC real data) the exact-input check makes the shared cache miss.",
+  "confidence": "high",
+  "routines": [
+    "R/cross_fitting_algorithms.R:L1107-L1570 - run_crossfit: K-fold outer cross-fitting of target and multi-source estimators; inner k2 loop over other outer folds",
+    "R/calibration_adapters.R:L14-L121 - per-k2 initial outcome and density-ratio fits on folds without {k1,k2}, cached by training-fold set",
+    "R/source_nuisance_program.R:L76-L99 - complete inner source programs per validation fold (three-layer option), same cache",
+    "R/cross_fitting_aggregation.R:L414-L1005 - inner-fold components and inner CV for the aggregation lambda and weights",
+    "R/model_fitting.R:L404-L568 - nuisance lambda chosen by cv.glmnet / C++ CV inside each training subset",
+    "R/cross_fitting_algorithms.R:L1571-L1740 - run_tate_crossfit: runs run_crossfit for both arms with shared target-only caches"
+  ]
+}

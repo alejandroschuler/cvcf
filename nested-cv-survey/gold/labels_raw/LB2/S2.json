@@ -1,0 +1,24 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["scripts/efs_valid_plus_step2.v0.2.2.R:L3374-L3377", "scripts/efs_valid_plus_step2.v0.2.2.R:L4110-L4140", "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L99-L100", "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L135-L153"],
+  "q2_nested": "yes",
+  "q2_evidence": ["scripts/efs_valid_plus_step2.v0.2.2.R:L4015-L4098", "scripts/efs_valid_plus_step2.v0.2.2.R:L4110-L4114", "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L142-L153", "clients/kangwenzhong/scripts/kangwenzhong/daixie/test_rfe.R:L307-L308"],
+  "q2a_outer": ["test_error", "compare_learners"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["scripts/efs_valid_plus_step2.v0.2.2.R:L3374-L3375", "scripts/efs_valid_plus_step2.v0.2.2.R:L4015-L4022", "clients/python_xgboost_shap/scripts/python_xgboost_shap/xgb-shap251216.py:L100"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "The main mlr3 pipeline (and its client copies) runs benchmark() over AutoTuners (random search with inner rsmp cv, or loo) on an outer rsmp cv/loo, then picks the best learner by outer classif.ce; the Python script runs RandomizedSearchCV (RFE + XGBoost pipeline) with KFold(5, same seed) inside an outer KFold(5). mlr3 AutoTuner and RandomizedSearchCV draw inner folds anew in each outer training set, and no fit is shared or cached across outer folds. Feature selection (ensemble_fselect with subsampling init_resampling and inner cv, fselect RFE, cv.glmnet) runs once on the whole training task before the outer benchmark, so it is not inside the outer folds.",
+  "confidence": "high",
+  "routines": [
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L4015-L4140 mlr3 benchmark of AutoTuners (inner cv/loo random search) over outer cv/loo; best learner by outer CE",
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L3720-L3732 ensemble_fselect RFE with subsampling/bootstrap init_resampling and inner cv, run once on the training task",
+    "scripts/efs_valid_plus_step2.v0.2.2.R:L2699-L2716 fselect RFE with rsmp cv 5; L2752 cv.glmnet LASSO feature selection (single level)",
+    "clients/*/step3..efs.clinic.r, test2*.r, lina_valid efs.test.R, kangwenzhong test_rfe.R: earlier copies of the same mlr3 AutoTuner + benchmark nested CV",
+    "data_for_analysis/randomforest.R:L159-L162 auto_tuner with rsmp cv, trained after a single partition() holdout",
+    "clients/python_xgboost_shap/.../xgb-shap251216.py:L99-L153 outer KFold(5) with inner RandomizedSearchCV KFold(5) over RFE + XGBoost pipeline"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "data/makefolds.R:L11-L24",
+    "vRF/nestedcv_vRF.R:L64-L155"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "data/makefolds.R:L27-L42",
+    "vRF/nestedcv_vRF.R:L77-L85",
+    "calibrate/calibration_Platt_LR.R:L64-L116",
+    "GLMNET/subfunctions_GLMNET.R:L66-L104",
+    "tRF/subfunctions_tunedRF.R:L128-L155",
+    "SVM/e1071/subfunctions_SVM_e1071.R:L80-L98"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "compare_learners"
+  ],
+  "q2a_other": "",
+  "q2b_inner": [
+    "tune",
+    "other"
+  ],
+  "q2b_other": "Inner 5-fold CV scores of the classifier on the outer training set are pooled to fit post-hoc calibration models (Platt LR, Firth LR, multinomial ridge) that are then applied to the outer test-fold scores.",
+  "q3_aligned": "no",
+  "q3_evidence": [
+    "data/makefolds.R:L31-L37"
+  ],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "A 5x5 nested CV (makenestedfolds draws a new stratified 5-fold split inside each outer training set) runs vRF, tuned RF, linear SVMs, elastic-net GLMNET and XGBoost on every (sub)fold K.k; the inner K.1-K.5 test scores train the calibrators applied to outer K.0 scores, and performance_evaluator compares learners and calibrators on the outer folds. Inside each training set the learners also tune by their own CV (cv.glmnet with balanced foldIDs, caret repeatedcv for tRF and XGBoost, e1071 svm cross), a third level on new splits. Results are saved per ordered (K, k) pair (CVfold.K.k.RData) and each is used only for its own outer fold.",
+  "confidence": "high",
+  "routines": [
+    "data/makefolds.R makenestedfolds: outer 5-fold stratified split, inner 5-fold split drawn inside each outer training set",
+    "vRF/, tRF/, SVM/*/, GLMNET/, XGBOOST/ nestedcv_*.R: fit each classifier on outer (K.0) and inner (K.k) training sets, score test sets",
+    "learner-internal tuning CV inside each training set (cv.glmnet, caret repeatedcv, e1071 cross, LiblineaR CV)",
+    "calibrate/*.R: train Platt/Firth/multinomial-ridge calibrators on pooled inner scores, apply to outer test scores",
+    "performance-evaluation/performance_evaluator.R: misclassification, Brier, log loss, AUC over outer folds"
+  ]
+}

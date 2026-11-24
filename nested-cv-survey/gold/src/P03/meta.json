@@ -1,0 +1,41 @@
+{
+  "item_code": "P03",
+  "plant_files": [
+    "analysis/aipw_lasso.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "tune"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/aipw_lasso.py:L24-L43"
+    ],
+    "q2": [
+      "analysis/aipw_lasso.py:L16-L21",
+      "analysis/aipw_lasso.py:L29-L31"
+    ],
+    "q3": [
+      "analysis/aipw_lasso.py:L18-L18"
+    ],
+    "q4": [
+      "analysis/aipw_lasso.py:L26-L28"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

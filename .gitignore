@@ -1,0 +1,13 @@
+# The Overleaf clone is its own git repository, with the Overleaf remote.
+/paper/
+
+# System and tool files
+.DS_Store
+__pycache__/
+*.pyc
+.Rhistory
+.Rproj.user/
+
+# Reader request files: large, and rebuilt exactly by `reader/read.py build`
+# (the manifest.json of each run records the settings and the rubric's checksum).
+requests.jsonl

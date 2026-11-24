@@ -1,0 +1,30 @@
+{
+  "item_code": "H12",
+  "plant_files": [
+    "analysis/bic_lasso_oof.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "no",
+    "q2a": [],
+    "q2b": [],
+    "q3": "na",
+    "q4": "na"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/bic_lasso_oof.py:L10-L14"
+    ],
+    "q2": [],
+    "q3": [],
+    "q4": []
+  },
+  "harness": {
+    "K": null,
+    "L": null,
+    "expected_inner_fits": null,
+    "observed_inner_fits": null,
+    "passed": true
+  },
+  "notes": ""
+}

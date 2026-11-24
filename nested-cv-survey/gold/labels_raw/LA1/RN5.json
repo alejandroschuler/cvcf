@@ -1,0 +1,23 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["src/genboostgpu/lgv/crossfit.py:L176-L196", "src/genboostgpu/lgv/crossfit.py:L240-L253", "src/genboostgpu/lgv/crossfit.py:L266-L311", "src/genboostgpu/lsp/oof.py:L56-L67", "src/genboostgpu/lsp/oof.py:L181-L226"],
+  "q2_nested": "yes",
+  "q2_evidence": ["src/genboostgpu/lgv/folds.py:L80-L101", "src/genboostgpu/lgv/crossfit.py:L244-L252", "src/genboostgpu/lgv/crossfit.py:L269-L290", "src/genboostgpu/lsp/oof.py:L214-L224", "src/genboostgpu/lsp/oof.py:L235-L259"],
+  "q2a_outer": ["test_error"],
+  "q2a_other": "",
+  "q2b_inner": ["tune"],
+  "q2b_other": "",
+  "q3_aligned": "no",
+  "q3_evidence": ["src/genboostgpu/lgv/folds.py:L95-L100", "src/genboostgpu/lsp/oof.py:L214-L215"],
+  "q4_reuse": "no",
+  "q4_evidence": [],
+  "notes": "Both the LGV cross-fit (crossfit_elastic_net, also used by sites/runner.py) and the LSP out-of-fold module run repeated 5-fold outer CV per locus and, in each outer training set, a 5-fold cv.glmnet port over an alpha grid to pick alpha and lambda, then report out-of-fold R2 and related metrics. Inner folds are drawn anew over the outer-training samples with a seed per (repeat, fold); an imported fold table could encode other inner folds, but the code does not build aligned ones. fold_cache only stores the inner-fold X subsets within one outer split across alphas, and the batched fit_paths solves every (outer, inner) problem separately, so no fit serves two outer folds.",
+  "confidence": "high",
+  "routines": [
+    "src/genboostgpu/lgv/crossfit.py crossfit_elastic_net/prepare_crossfit/finalize_crossfit: 2x5-fold outer CV with fold-internal QC, screening and inner 5-fold elastic-net CV (alpha grid, lambda.1se); out-of-fold R2 metrics",
+    "src/genboostgpu/lsp/oof.py prepare_locus_oof/finalize_locus_oof: 5x5-fold outer CV with HE permutation screen and inner 5-fold cv.glmnet (alpha grid, lambda.min); out-of-fold prediction metrics",
+    "src/genboostgpu/lgv/glmnet.py cv_problems/cv_summarize: cv.glmnet port used for the inner level",
+    "src/genboostgpu/enet_boosting.py boosting_elastic_net: one random validation split for early stopping plus Optuna/KFold CV tuning on subsamples (outer level is a single split, not CV)",
+    "src/genboostgpu/cpg_tuning.py, tuning.py: hyperparameter search with train/validation chromosomes or windows (single split)"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": [
+    "R/landmarking.R:L119",
+    "R/landmarking.R:L143-L151",
+    "R/internal.R:L48-L66"
+  ],
+  "q2_nested": "yes",
+  "q2_evidence": [
+    "R/landmarking.R:L120-L148"
+  ],
+  "q2a_outer": [
+    "test_error",
+    "other"
+  ],
+  "q2a_other": "the per-fold scores of each landmarker are returned, summarized (mean, sd), as landmarking meta-features of the dataset",
+  "q2b_inner": [
+    "tune"
+  ],
+  "q2b_other": "",
+  "q3_aligned": "yes",
+  "q3_evidence": [
+    "R/landmarking.R:L126-L134",
+    "R/landmarking.R:L137-L146"
+  ],
+  "q4_reuse": "explicit",
+  "q4_evidence": [
+    "R/landmarking.R:L120-L141"
+  ],
+  "notes": "landmarking.default fits each landmarker once per unordered pair of folds (combn) without both folds and scores both; inner.score(v, j, g) looks the score up by the sorted pair, so one fit serves outer folds v and j. The inner CV picks k in {1, 3, 5} for oneNN (grid of size 1 for the other landmarkers); relative() reuses landmarking(). The rpart trees in dt() keep rpart's default xval = 10, so rpart also runs an internal random 10-fold CV whose result the code never uses.",
+  "confidence": "high",
+  "routines": [
+    "R/landmarking.R:L119-L153: stratified K-fold CV of simple landmarkers; inner CV over the other folds from a pair table of fits tunes k for oneNN",
+    "R/relative.R:L82-L88: calls landmarking() and ranks the results",
+    "R/internal.R:L81-L85: rpart with default xval = 10 (internal CV, unused)"
+  ]
+}

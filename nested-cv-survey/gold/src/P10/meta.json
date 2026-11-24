@@ -1,0 +1,41 @@
+{
+  "item_code": "P10",
+  "plant_files": [
+    "analysis/residual_variance.py"
+  ],
+  "labels": {
+    "q1": "yes",
+    "q2": "yes",
+    "q2a": [
+      "crossfit_estimator"
+    ],
+    "q2b": [
+      "ensemble_weights"
+    ],
+    "q3": "yes",
+    "q4": "explicit"
+  },
+  "evidence": {
+    "q1": [
+      "analysis/residual_variance.py:L28-L35"
+    ],
+    "q2": [
+      "analysis/residual_variance.py:L41-L43"
+    ],
+    "q3": [
+      "analysis/residual_variance.py:L33-L33"
+    ],
+    "q4": [
+      "analysis/residual_variance.py:L31-L35",
+      "analysis/residual_variance.py:L41-L41"
+    ]
+  },
+  "harness": {
+    "K": 5,
+    "L": 3,
+    "expected_inner_fits": 30,
+    "observed_inner_fits": 30,
+    "passed": true
+  },
+  "notes": ""
+}

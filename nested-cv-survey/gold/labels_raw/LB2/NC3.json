@@ -1,0 +1,19 @@
+{
+  "q1_cv": "no",
+  "q1_evidence": [],
+  "q2_nested": "na",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "Equation-discovery experiments (EPDE and PySINDy with SR3/STLSQ at fixed thresholds) on simulated KdV, Burgers, Van der Pol and Lotka-Volterra data, repeated over test_launches and noise levels. No folds, held-out sets or CV calls.",
+  "confidence": "high",
+  "routines": [
+    "KdV.py, burgers.py, Van_der_Pol.py, lotka-volterra.py: EPDE search and SINDy fits on full trajectories, repeated launches (no CV)"
+  ]
+}

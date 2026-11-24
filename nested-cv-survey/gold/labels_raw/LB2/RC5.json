@@ -1,0 +1,21 @@
+{
+  "q1_cv": "yes",
+  "q1_evidence": ["src/deptest/dependence.py:L155-L180", "research/dependence_testing/experiments/d6_learned_projection.py:L84-L85"],
+  "q2_nested": "no",
+  "q2_evidence": [],
+  "q2a_outer": [],
+  "q2a_other": "",
+  "q2b_inner": [],
+  "q2b_other": "",
+  "q3_aligned": "na",
+  "q3_evidence": [],
+  "q4_reuse": "na",
+  "q4_evidence": [],
+  "notes": "The only CV-like routine is cca_crossfit_test: two-fold cross-fitting that learns a ridge-regularized CCA direction on each half and runs a permutation test on the other half, with a fixed reg and no inner split. cca_split_test is a single split without role swap, and train_vgae uses one RandomLinkSplit (validation edges unused) to report held-out link AUC.",
+  "confidence": "high",
+  "routines": [
+    "src/deptest/dependence.py:L155-L180 cca_crossfit_test: 2-fold role-swap cross-fit of CCA direction, ACAT-combined permutation p-values",
+    "src/deptest/dependence.py:L123-L145 cca_split_test: single random half split (not CV)",
+    "src/gvs/models/vgae.py:L77-L127 train_vgae: single RandomLinkSplit train/val/test edges, no early stopping"
+  ]
+}
