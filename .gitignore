@@ -11,3 +11,14 @@ __pycache__/
 # Reader request files: large, and rebuilt exactly by `reader/read.py build`
 # (the manifest.json of each run records the settings and the rubric's checksum).
 requests.jsonl
+
+# Added by the reproducible-paper-artefacts setup.
+/results/
+/scratch/
+/.artefacts/
+/ARTEFACTS.md
+/artefact-dag.pdf
+/logs/
+Rplots.pdf
+.snakemake/
+.RData
