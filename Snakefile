@@ -31,9 +31,9 @@ TABLES: list[str] = []
 
 # Exploratory output. Deliberately not part of `rule all`: a manuscript build
 # should not drag along months of abandoned exploration.
-NOTES_NUMBERS: list[str] = []
-NOTES_FIGURES: list[str] = []
-NOTES_TABLES: list[str] = []
+NOTES_NUMBERS: list[str] = ["steiner-v"]
+NOTES_FIGURES: list[str] = ["steiner-v-total", "steiner-v-channels"]
+NOTES_TABLES: list[str] = ["steiner-v-cells"]
 
 
 def lib(*dirs):
@@ -84,6 +84,9 @@ PLOT = lib("R/lib/plot", "R/lib/artefacts.R")
 SIM = lib("py/lib/sim", "py/lib/artefacts.py")
 # The summaries read the simulation helpers too; a change to them alone reruns no simulation.
 SIMREPORT = lib("py/lib/simreport", "py/lib/sim", "py/lib/artefacts.py")
+STEINERV = lib("py/lib/steinerv", "py/lib/sim", "py/lib/artefacts.py")
+# The summaries read the simulation helpers too; a change to them alone reruns no simulation.
+STEINERVREPORT = lib("py/lib/steinervreport", "py/lib/steinerv", "py/lib/sim", "py/lib/artefacts.py")
 
 
 onstart:
@@ -170,6 +173,57 @@ rule steiner_sim_numbers:                     # cheap
     output:
         f"{ART}/numbers/steiner-sim.tex",
     script: "py/steiner_sim_numbers.py"
+
+
+# ---------------------------------------------------------------------------
+# The V sweep, for the note on why more outer folds bring Steiner CV closer to
+# rerandomized CV (paper/notes/2026-12-14-steiner-v.tex). Each design runs
+# Steiner, rerandomized and hybrid nested CV on shared outer partitions of the
+# datasets of the Steiner simulation, and the summary splits the excess
+# variance into its channels. Designs by number of inner folds V': 2: V3m2;
+# 3: V4m2, V7m3; 4: V5m2, V9m3, V13m4; 6: V7m2, V13m3, V25m5; 9: V10m2;
+# 12: V13m2.
+
+STEINER_V_DESIGNS = ["V3m2", "V4m2", "V5m2", "V7m2", "V10m2", "V13m2",
+                     "V7m3", "V9m3", "V13m3", "V13m4", "V25m5"]
+
+
+rule simulate_steiner_v:                      # expensive
+    input:
+        helpers=STEINERV,
+    output:
+        "results/steiner-v/{design}.parquet",
+    threads: 10
+    script: "py/simulate_steiner_v.py"
+
+
+rule steiner_v_summary:                       # cheap
+    input:
+        results=expand("results/steiner-v/{design}.parquet", design=STEINER_V_DESIGNS),
+        helpers=STEINERVREPORT,
+    output:
+        "results/steiner-v/summary.csv",
+    script: "py/steiner_v_summary.py"
+
+
+rule steiner_v_numbers:                       # cheap
+    input:
+        summary="results/steiner-v/summary.csv",
+        helpers=lib("py/lib/artefacts.py"),
+    output:
+        numbers=f"{NOTES}/numbers/steiner-v.tex",
+        table=f"{NOTES}/tables/steiner-v-cells.tex",
+    script: "py/steiner_v_numbers.py"
+
+
+rule steiner_v_figures:                       # cheap
+    input:
+        summary="results/steiner-v/summary.csv",
+        helpers=lib("R/lib/plot", "R/lib/artefacts.R"),
+    output:
+        total=f"{NOTES}/figures/steiner-v-total.pdf",
+        channels=f"{NOTES}/figures/steiner-v-channels.pdf",
+    script: "R/steiner_v_figures.R"
 
 
 # ---------------------------------------------------------------------------
