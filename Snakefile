@@ -25,7 +25,7 @@ os.environ["PYTHONPATH"] = os.pathsep.join(
 # `make build` succeeds with nothing to do. A name here without a rule below
 # fails at once with MissingRuleException, so this list is safe to treat as the
 # registry.
-NUMBERS: list[str] = []
+NUMBERS: list[str] = ["steiner-sim"]
 FIGURES: list[str] = []
 TABLES: list[str] = []
 
@@ -82,6 +82,8 @@ def lib(*dirs):
 EST = lib("R/lib/estimate", "R/lib/artefacts.R")
 PLOT = lib("R/lib/plot", "R/lib/artefacts.R")
 SIM = lib("py/lib/sim", "py/lib/artefacts.py")
+# The summaries read the simulation helpers too; a change to them alone reruns no simulation.
+SIMREPORT = lib("py/lib/simreport", "py/lib/sim", "py/lib/artefacts.py")
 
 
 onstart:
@@ -139,6 +141,35 @@ rule artefacts_tex:
         lines = ["% Generated. Do not edit.", ""]
         lines += ["\\input{artefacts/numbers/%s}" % Path(p).name for p in sorted(input)]
         Path(output[0]).write_text("\n".join(lines) + "\n")
+
+
+# ---------------------------------------------------------------------------
+# Steiner and rerandomized nested CV in simulation: the simulation subsection
+# of the section on whether Steiner CV is free, whose DGP is `eq:sim-dgp`.
+# Fills the results table `tab:sim`: one row per condition, one column per
+# aim of `tab:apps`. The base design also gives the rows with stable learners
+# and with equal compute; steiner13 gives the larger Steiner system, and n2000
+# the larger sample.
+
+STEINER_DESIGNS = ["base", "steiner13", "n2000"]
+
+
+rule simulate_steiner:                        # expensive
+    input:
+        helpers=SIM,
+    output:
+        "results/steiner-sim/{design}.parquet",
+    threads: 10
+    script: "py/simulate_steiner.py"
+
+
+rule steiner_sim_numbers:                     # cheap
+    input:
+        results=expand("results/steiner-sim/{design}.parquet", design=STEINER_DESIGNS),
+        helpers=SIMREPORT,
+    output:
+        f"{ART}/numbers/steiner-sim.tex",
+    script: "py/steiner_sim_numbers.py"
 
 
 # ---------------------------------------------------------------------------
