@@ -18,7 +18,7 @@ One unit is one repository at one commit. The reader sees every kept code file o
 
 ## Questions
 
-Answer every question with one of the listed values. Cite the evidence for every answer other than "no", "na" or "no paper", as `path:Lstart-Lend` (for a notebook, `path:cellN`). If a unit has more than one CV routine, answer "yes" if any routine qualifies, and give the purposes of all nested routines.
+Answer every question with one of the listed values. Cite the evidence for every answer other than "no", "na" or "no paper", as `path:Lstart-Lend` (for a notebook, `path:cellN`). If a unit has more than one CV routine, answer "yes" if any routine qualifies, and give the purposes of all nested routines. A routine counts even if it is in one file that seems apart from the rest of the repository.
 
 ### Q1. Cross-validation
 
@@ -45,7 +45,7 @@ Values: `yes`, `yes_default_holdout_only` (the only inner level is a default hol
 Only if Q2 is `yes` or `yes_default_holdout_only`. Choose all that apply:
 
 - `test_error`: estimate the test error or the generalization error;
-- `test_error_variance`: estimate the variance of the test error estimate, or a confidence interval for it;
+- `test_error_variance`: estimate the variance of the test error estimate, or a confidence interval for it. Reporting only the spread of the fold scores (for example their standard deviation) is not `test_error_variance`;
 - `crossfit_estimator`: cross-fit an estimator of a target parameter (DML, AIPW, TMLE, a DR-learner, a variable importance measure), including the variance from its influence function;
 - `compare_learners`: compare or select learners;
 - `other`: describe in `q2a_other`.
@@ -169,3 +169,8 @@ A unit with any `unclear` answer that decides its class goes to adjudication.
 
 - Library table: added `SVC(probability=True)` and `CalibratedClassifierCV` (Python), e1071 `svm(..., probability = TRUE)`, `tune.svm` and `tune` (R), because they run CV internally; and `nestedcv::nested_cv` from Bates et al., which reuses fits inside the package. Reason: blind checks of gold items found these cases. The real-item labellers LA1, LA2, LB1 and LB2 worked with the earlier table; the lead rechecked the four real items with such calls (S2, RC3, RN2, X5), and no label changed.
 - Q5 now points to section 6 of `protocol.md` (the protocol's sections were renumbered).
+
+2026-11-23, after the first dev run of the reader (`gold/reads/dev1`), before any test read. This is the one wording change that `reader/README.md` allows:
+
+- General rule of the questions: a routine counts even if it is in one file that seems apart from the rest of the repository. Reason: at effort `low` and `medium`, many reads found the only CV routine of a unit and still answered Q1 `no`, because the rest of the repository has no CV.
+- Q2a: reporting only the spread of the fold scores is not `test_error_variance`. Reason: most Q2a errors added this purpose for code that only prints the standard deviation of the fold scores. The gold labels already followed this reading; no label changes.

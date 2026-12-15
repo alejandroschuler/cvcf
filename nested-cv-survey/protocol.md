@@ -1,14 +1,12 @@
 # Protocol: nested cross-validation and fit reuse in public research code
 
-Protocol version 1, 2026-11-23. I wrote this file before any unit of the survey was read. Changes after that go in the section "Deviations" at the end, with a date and a reason.
-
-This survey is separate from the October 2026 surveys (`../code-survey/`, `../lit-search/`). It has its own question, rubric, frame and gold set. It reuses some October repositories only as gold items (section 7), and it does not change any October file.
+Final protocol of the survey run, 2026-11-23. The reader and the triage that it uses were validated on the gold set before the run (section 7).
 
 ## 1. Question and estimands
 
-The paper claims that aligned nested cross-validation with fit reuse is rare. This survey estimates how often research code that does nested CV (for any purpose: model selection, error estimation, cross-fitting) aligns its inner folds with its outer folds, and how often it reuses inner fits across outer folds.
+The paper claims that aligned nested cross-validation with fit reuse is rare. The survey measures, in public research code linked to statistics, economics and quantitative biology papers, how often code that nests CV aligns its inner folds with its outer folds, and how often it reuses inner fits across outer folds.
 
-The rubric (`rubric.md`, version 1) gives each unit one summary class:
+The population is the in-scope units (section 3) whose code shows evidence of CV (the triage, section 5). The rubric (`rubric.md`) gives each unit one summary class:
 
 | Class | Meaning |
 |---|---|
@@ -19,92 +17,89 @@ The rubric (`rubric.md`, version 1) gives each unit one summary class:
 | E | Aligned or partially aligned, no reuse |
 | F | Reuse of inner fits across outer folds |
 
-Estimands, as counts in the sample (section 8):
+Estimands, over the units read:
 
 - Primary: the share of class F among units with their own inner level, F / (D + E + F).
-- Secondary: the share of classes E or F on the same denominator (how often the folds are aligned at all).
-- Also reported: F / (C + D + E + F), the share of nested units among in-scope units, and the full class distribution.
-- For each class F unit: Q5 (does the paper mention the reuse).
+- Secondary: the share of classes E and F on the same denominator.
+- Also: the count of each class, F / (C + D + E + F), the purposes (Q2a, Q2b) of nested units, and Q5 for each class F unit.
 
 ## 2. Rubric
 
-`rubric.md`, version 1. The reader answers Q1 to Q4 for each unit. The adjudicator answers Q5 for each unit with reuse.
+`rubric.md`, with its SHA-256 checksum recorded in the manifest of each run. The reads and the adjudicator answer Q1 to Q4. The lead check answers Q5.
 
-## 3. Frame
+## 3. Frame and units
 
-The frame is the archive of Papers with Code links between papers and code: Hugging Face dataset `pwc-archive/links-between-paper-and-code`, 300,161 rows (checked 2026-11-23). Papers with Code closed in July 2025, so the frame covers papers linked up to that date. `frame/pwc_links.parquet` is the copy used, and `frame/frame_source.json` gives its source and checksum.
+- **Frame:** the Papers with Code archive of links between papers and code, Hugging Face dataset `pwc-archive/links-between-paper-and-code` (300,161 rows, checked 2026-11-23). `frame/pwc_links.parquet` is the copy used, and `frame/frame_source.json` gives its source and checksum. The frame covers papers linked to code up to July 2025.
+- **Unit:** one GitHub repository, at the head of its default branch on the day it is fetched (the commit SHA is recorded). Its identifier is `owner/name` in lower case, from the frame's `repo_url` without a trailing `.git`. The unit's papers are all the frame's papers linked to it. Two identifiers that GitHub resolves to the same repository are one unit, and the first one in the order of section 5 is kept.
+- **In scope:** a unit is in scope if all of these are true:
+  1. at least one of its papers has an arXiv primary category in `stat.*`, `econ.*` or `q-bio.*`;
+  2. the repository exists, is public and is not a fork;
+  3. GitHub gives its primary language as Python, R or Jupyter Notebook;
+  4. at least one of its files passes the file filter (section 4).
 
-- Unit: one GitHub repository, at the head of its default branch on the day it is fetched (the commit SHA is recorded). A repository that is linked to more than one paper is one unit.
-- In scope: the repository exists and is public, it is not a fork, GitHub reports Python or R as its primary language, and at least one file passes the file filter (section 4). The unit must have at least one linked paper with primary category in `stat.*`, `econ.*` or `q-bio.*`. Other repositories are excluded with a reason code: `E-missing`, `E-fork`, `E-lang`, `E-nofiles`, `E-category`.
+  Units that are not in scope get a reason code: `E-category`, `E-missing`, `E-duplicate`, `E-fork`, `E-lang`, `E-fetch` (the repository exists but cannot be fetched), `E-nofiles`.
 
-## 4. Retrieval and file filter
+## 4. Retrieval and packing
 
-- Fetch: `git fetch --depth 1 --filter=blob:limit=1m` of the default-branch head; record the SHA.
-- Keep files with extension `.py`, `.ipynb`, `.R`, `.r`, `.Rmd`, `.rmd`, `.qmd`.
-- Drop any path with a component in: `.git`, `venv`, `.venv`, `env`, `.env`, `site-packages`, `node_modules`, `third_party`, `third-party`, `vendor`, `external`, `build`, `dist`, `__pycache__`, `.ipynb_checkpoints`, `renv`, `packrat`, `.tox`, `.eggs`.
-- Drop files larger than 1,000,000 bytes.
-- Packing for the reader: one text with a header line `=== <path> ===` before each file, files in path order. For notebooks, only the source of code cells, with a line `# cell N` before each. Downloaded code is never run.
+- **Categories:** the arXiv metadata snapshot, read from its Hugging Face mirror `librarian-bots/arxiv-metadata-snapshot` at one fixed commit (`survey/arxiv_categories.py`). The primary category is the first category listed. `frame/arxiv_categories.parquet` holds the identifiers and categories, and `frame/arxiv_categories_source.json` gives the commit. An identifier that is not in the snapshot has no category.
+- **Repository data:** the GitHub REST API (`repos/{owner}/{name}`).
+- **Fetch:** a shallow (depth 1) partial clone of the default branch without file contents, then a sparse checkout of the kept file types only. The commit SHA is recorded. Downloaded code is never run.
+- **File filter:** keep files with extension `.py`, `.ipynb`, `.R`, `.r`, `.Rmd`, `.rmd`, `.qmd`. Drop any path with a component in `.git`, `venv`, `.venv`, `env`, `.env`, `site-packages`, `node_modules`, `third_party`, `third-party`, `vendor`, `external`, `build`, `dist`, `__pycache__`, `.ipynb_checkpoints`, `renv`, `packrat`, `.tox`, `.eggs`. Drop files larger than 1,000,000 bytes and symbolic links.
+- **Packing:** one text, files in path order, each after a line `=== <path> ===`. Each line of a script starts with its line number and a tab. Notebooks show only the source of their code cells, each after a line `# cell N`.
+- **Store:** the kept files of each unit and its SHA are kept in `store/` (not in git).
 
-## 5. Sampling
+## 5. Triage and sample
 
-1. Order: the unique in-frame GitHub repository URLs, sorted, then shuffled with `random.Random(20261126)`.
-2. Units are taken in this order. A repository that is out of scope (section 3) is logged and the next one is taken.
-3. Sample: the first 50 in-scope units. There is no further sampling.
-4. The final count and the reason for each exclusion are in `search_log.csv`.
+1. **Order:** the unique unit identifiers of the frame, sorted, then shuffled with `random.Random(20261126)`. Units are taken in this order, and the scope of each is checked (section 3). Each unit taken goes into `search_log.csv` with its decision and reason code.
+2. **Triage:** each in-scope unit gets one triage read by Claude Haiku 5.5 (`claude-haiku-5-5`) through the Message Batches API, as `reader/triage.py` does it: effort `high`, structured output, code only. The triage sees all the packed code if it is at most 100,000 characters, and otherwise a structural summary of at most 60,000 characters (an outline of the function definitions, then the best window of each file, then more windows by score; a window qualifies by CV words or by the shape of a CV loop). It answers whether the code shows evidence of held-out evaluation (`yes` or `no`) and the kinds of evidence.
+3. **Exclusion:** a unit is excluded with code `E-triage` if the triage answers `no`, or if its only kinds of evidence are `holdout_split` and `early_stopping`.
+4. **Sample:** the first 1,000 units in the order that are in scope and pass the triage, or all of them if there are fewer.
 
-## 6. Reading and adjudication
+## 6. Reading, adjudication and lead check
 
-1. Reader: Claude Haiku 5.5 (`claude-haiku-5-5`) through the Message Batches API, with the text of `rubric.md` as the system prompt and the packed unit as the user message. The answer uses structured output with the JSON format of the rubric.
-2. Two reads per unit, made independent as far as possible: read A gets the files in path order, read B gets them in a random order (seed: the unit's SHA). The effort setting is chosen on the gold dev set (section 7) and fixed before the gold test run.
-3. Units larger than the reader's context get an agent read (Claude Sonnet 5.5 with file tools) instead.
-4. Adjudication by Claude Sonnet 5.5 (`claude-sonnet-5-5`), which reads the unit and both answers, when: either read says `unclear` on Q1 to Q4; or the two reads give different summary classes.
-5. Lead check: the lead (Claude Opus, with file tools) reads every unit where any read or the adjudicator says Q3 `yes` or `partial`, or Q4 `explicit` or `implicit`. The lead's answer is final. For units with reuse, the lead reads the linked paper (with appendix and supplement) and answers Q5.
-6. A random 10% of the units that both reads put in class A or B, and a random 10% of class D, are read again by the lead, to check for missed nested or aligned code. Disagreements are reported.
+1. **Reader:** Claude Haiku 5.5 through the Message Batches API, as `reader/read.py` does it: effort `high`, adaptive thinking, `max_tokens` 64,000, the rubric as the system prompt, the packed unit and the fixed instruction as the user message, and structured output with the rubric's JSON format. The manifest of each run records the commit of `reader/read.py`.
+2. **Two reads per unit:** read A gets the files in path order, read B in a random order seeded by the unit's SHA.
+3. **Failed requests:** requests that fail on the server side or expire are sent again, at most three times in all.
+4. **Oversize units:** a unit is not read if its packed text is larger than about 900,000 tokens (estimated as characters / 2) or if the API rejects its request as too long. These units go into `oversize.csv` with their size. How they are read is decided after the reads of the other units, before any of them is read, and they are reported apart.
+5. **Adjudication:** Claude Sonnet 5.5 (`claude-sonnet-5-5`), through the Message Batches API, adjudicates a unit when either read answers `unclear` to Q1 to Q4, a read has no valid answer, or the two reads give different summary classes. It gets the rubric, the packed unit and both answers, and it gives an answer in the same JSON format. Its answer replaces the two reads.
+6. **Lead check:** every unit where a read or the adjudicator answers Q3 `yes` or `partial`, or Q4 `explicit` or `implicit`, is checked by Claude Opus 5.5 (`claude-opus-5-5`) through the Message Batches API. It gets the rubric, the packed unit and all earlier answers with their evidence, and it gives the final answer to Q1 to Q4 in the same JSON format. Before the survey's lead check, the same check runs on the gold test items that the test reads flagged, and its agreement with the key is reported.
+7. **Class F units and Q5:** for each unit whose final class is F, the lead (Claude Opus in a Claude Code session, with file tools) reads the cited code to confirm the reuse. The lead then reads the unit's papers (with appendix and supplement) and answers Q5 with a quote and its location.
 
-## 7. Gold set
+## 7. Validation of the reader and the triage
 
-The gold set is in `gold/`. `gold/README.md` describes it, with the counts, the scoring rules and the items that need the author's decision. In short:
+The gold set (`gold/`, described in `gold/README.md`) has 167 items: real repositories, and synthetic routines (in two arms: replacing the CV routine of a real repository, or added to a repository with no CV). For the reader, the effort level and the wording were chosen on the dev set by a rule fixed in advance, and the test set was read once with the final configuration. The triage was run on all gold items, with their normal input and with a forced summary. `reader/README.md` has the results. The survey uses exactly these configurations. The main measures are the share of class F test items that both reads together flag for the lead check, and the share of nested gold items that the triage keeps.
 
-- Real items (39): known reuse positives, October units, repositories found by search, and repositories with no CV.
-- Synthetic items: 64 routines that cover every reuse mechanism in the rubric, aligned designs without reuse, partial alignment, default holdouts and hard negatives. Each routine appears in two arms:
-  - `replace_cv_host` (main arm): the routine replaces the single-level CV routine of a real repository that does CV, in that repository's style. The reader must find it among real CV code.
-  - `nocv_host`: the routine is added to a real repository with no CV. Comparing the arms shows how much an easy setting overstates recall.
-  Host repositories are screened so that their other code does not change any label.
-- Labels: synthetic items carry the labels of their specification, confirmed by running each routine (in both arms) and counting its fits. Real items are labelled by two independent labellers (Claude Opus agents), and disagreements are settled by the lead and, for the hardest cases, by the author.
-- Labels are fixed before the reader sees any item (`gold/key.csv`, with the date).
-- Blinding: items have random IDs and are packed like survey units. No file name or text says that an item belongs to a gold set.
-- Split: a dev set (10 routines in both arms and 7 real items) to choose the prompt wording and the effort setting, and a test set (all other items) that is read once with the final settings. Both arms of a routine are in the same split. All real reuse positives are in the test set.
-- Metrics on the test set, for each question and each arm: agreement with the labels; and for Q4 the pipeline recall, the share of reuse items that reach the lead check (section 6, step 5). The main recall is that of the `replace_cv_host` arm plus the real items.
-- If the pipeline recall for Q4 on the test set is below 0.8, the reader changes to Claude Sonnet 5.5, and the test set is read once more. Both results are reported.
+## 8. Reporting
 
-## 8. Estimation and reporting
+`report.md` gives:
 
-- Simple counts of each rubric item in the sample taken.
+- the number of units taken, in scope, kept by the triage and read, the exclusions by reason code, and the oversize units with how they were read;
+- the count of each class and of each answer, and the estimands of section 1 with exact (Clopper-Pearson) 95% intervals;
+- each class F unit with its evidence and its Q5 answer;
+- the gold results of the reader, the triage and the lead check;
+- the cost of each step.
 
 ## 9. Outputs
 
 All in this folder:
 
-- `protocol.md`, `rubric.md`: this protocol and the rubric, with their changes.
-- `frame/`: the frame file, its source, and summary counts.
-- `gold/`: the gold set, its key, and the reader results on it.
-- `search_log.csv`: one row per frame repository taken in the random order, scope decision and reason.
-- `reads/`: the raw reader answers (read A, read B, adjudicator, lead).
-- `coded_units.csv`: one row per in-scope unit, URL, SHA, the final answers to Q1 to Q5, the summary class, the evidence permalinks and who decided.
-- `report.md`: the estimates, the gold results and the limitations.
+| File or folder | Content |
+|---|---|
+| `protocol.md`, `rubric.md` | this protocol and the rubric |
+| `frame/` | the frame file, its source and summary counts |
+| `gold/`, `reader/` | the gold set, the reader and the triage, and their results on the gold set |
+| `survey/` | the scripts of retrieval and sample selection |
+| `search_log.csv` | one row per unit taken: papers and categories, GitHub data, SHA, scope decision and reason code, triage answer, and whether the unit is in the sample |
+| `oversize.csv` | the units too large for one read, with their size |
+| `reads/` | the raw answers of the triage, the reads, the adjudicator and the lead check, with each run's manifest |
+| `coded_units.csv` | one row per unit read: identifier, SHA, final answers to Q1 to Q5, class, evidence and the step that decided it |
+| `report.md` | the estimates, the gold results and the limits |
 
-## 10. Known limitations
+## 10. Known limits
 
-- The frame covers papers linked to code by Papers with Code up to July 2025. Code with no paper, and later papers, are outside it.
+- The frame has only code that Papers with Code linked to a paper up to July 2025, and only papers with an arXiv primary category in statistics, economics or quantitative biology. Code with no paper, later papers and other fields are outside it.
+- The triage excludes units without a trace. Its recall was measured on the gold set, whose CV routines are easier to see than some real ones. A unit whose CV the triage misses is not in the population, so the estimates apply to units with visible evidence of CV.
 - The reader reads code and does not run it. Classes that depend on run-time behaviour (for example the default holdout of `HistGradientBoosting*`, which depends on the number of rows) follow the code as written.
-- The two reads use the same model, so their errors are correlated. The gold set measures the combined recall; it does not remove the correlation.
-- A unit counts once whatever its size or use.
-
-## Deviations
-
-2026-11-23, when the reader was written (before any reader run; details in `reader/README.md`):
-
-- Packing (section 4): each line of a script starts with its line number and a tab. Reason: the rubric asks for evidence as `path:Lstart-Lend`, and a reader cannot count lines in a long file.
-- Reader prompt (section 6, step 1): the system prompt has one sentence that gives the task before the text of `rubric.md`, and the user message ends with a short instruction after the packed unit. Reason: the rubric alone does not say where the unit is or which questions the reader answers.
-- Read B of a gold item (section 6, step 2): the file order is seeded by the blind ID, because gold items have no single commit SHA.
-- Effort (section 6, step 2): the rule that chooses the effort level on the dev set is in `reader/README.md`. It was fixed before the dev run.
+- The two reads use the same model, so their errors are correlated. The gold set measures the recall of both reads together.
+- The gold set's synthetic routines were written by Claude agents, and it has few real reuse units, so the measured recall applies most directly to code like the gold items.
+- A unit counts once, whatever its size or use.

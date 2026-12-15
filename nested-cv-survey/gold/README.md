@@ -57,6 +57,19 @@ The main recall set is the class F items of the test set in the `replace_cv_host
 - **RC4.** The default early stopping of `HistGradientBoosting*` starts only above 10,000 rows, and the repository's own runs are smaller. Key: class C; `no` accepted for Q2 (class B).
 - **X2 (Bates et al. experiments).** The reuse happens inside the external package `nestedcv`, not in the repository. Key: class F, reported apart as reuse inside a dependency.
 
+## Reader results
+
+The reader (`../reader/`) was run on the dev set three times (`reads/dev1` at three effort levels, `reads/dev2` after the one wording change) and on the test set once (`reads/test1`, effort `high`). `../reader/README.md` has the tables. On the test set, both reads together flagged every class F item that they read: 31/31 in the main recall set and 59/59 in all arms. RP2, RP4 and RN1 were too large for one read and got an agent read (`reads/test1_agent`): RP2 and RN1 are correct, but the agent read missed the reuse in RP4. So the pipeline recall on the main recall set is 32/33 before adjudication and the lead check. Adjudication and the lead check have not run on the gold set yet.
+
+## Found after the test read
+
+The key was not changed after the test read. These findings are for the author:
+
+- **H15, `nocv_host` arm (`uca9e67f6`): the key is probably wrong.** The planted notebook fits `RidgeCV` inside each outer training fold (cell 4). By default `RidgeCV` runs efficient leave-one-out CV (scikit-learn documentation), and the rubric's library table lists it as CV over the penalty. So the unit nests (class D, Q3 `no`), and both reads say so. The key says class B. The `replace_cv_host` version of H15 has no `RidgeCV`, and its class B is right.
+- **Q2a alternatives in the `nocv_host` arm.** The blind checks that gave the `_alt` answers ran only on the `replace_cv_host` arm. So for example `test_error` is an accepted extra purpose next to `test_error_variance` in the main arm but not in the `nocv_host` arm. Most Q2a misses in that arm (24 of 98 reads) come from this.
+- **X3 (real).** Both reads say Q1 `yes`, but the outer loop of the repository predicts on an external data set, never on the held-out fold (key: class A). One read says that Q1 is a judgement call. The key stays as it is.
+- **RN1 (real).** It is too large for one read (1.18M tokens by the API's count).
+
 ## Known limits
 
 - All synthetic routines were written by Claude agents, so they may share habits. No person wrote any of them.
