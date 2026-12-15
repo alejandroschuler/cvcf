@@ -20,6 +20,11 @@ print(t.round(2).to_string(index=False))
 
 COND = {"base": "Base", "steiner": "Steiner", "large": "Large", "stable": "Stable", "compute": "Compute"}
 AIM = {"err": "Err", "ate": "Ate", "cvmse": "Mse"}
-macros = {f"resSim{COND[r.condition]}{AIM[r.aim]}": art.num(r.D, 1) for r in t.itertuples()}
+# Adding 0.0 turns a negative zero after rounding into a positive one, so a
+# cell such as -0.03 prints as 0.0 and not as -0.0.
+macros = {
+    f"resSim{COND[r.condition]}{AIM[r.aim]}": art.num(round(r.D, 1) + 0.0, 1)
+    for r in t.itertuples()
+}
 macros["mthSimRuns"] = art.int(runs.iloc[0])
 art.emit_numbers(snakemake.output[0], **macros)  # noqa: F821
