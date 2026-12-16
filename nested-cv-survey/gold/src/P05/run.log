@@ -1,4 +1,0 @@
-4     4  1.0  0.259474
-nested test error: 0.24627770172254487
-outer fits: 5 time 0.3s
-P05: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

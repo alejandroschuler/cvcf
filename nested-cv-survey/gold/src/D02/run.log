@@ -1,5 +1,0 @@
-log loss per chunk: [0.6121 0.6174 0.618  0.6137 0.6074]
-AUC per chunk: [0.7258 0.7164 0.7162 0.7252 0.7296]
-boosting iterations used: [68 70 79 47 95]
-n_iter_: [68, 70, 79, 47, 95]
-default holdout active in all 5 fits PASS

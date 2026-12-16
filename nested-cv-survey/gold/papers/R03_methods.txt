@@ -1,3 +1,0 @@
-3.2 Estimation
-
-We estimate the average treatment effect with a cross-fitted augmented inverse probability weighting (AIPW) estimator with K = 5 folds. The outcome regression is a random forest (ranger, 150 trees). For each split, the minimum node size is chosen from three candidate values by cross-validation over the training folds, and the forest is then refit on all training folds with the chosen value. Standard errors come from the empirical variance of the estimated influence function. In total the tuning step needs 3K(K - 1)/2 = 30 forest fits, and one run takes about four minutes on a laptop.

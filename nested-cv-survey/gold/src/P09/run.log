@@ -1,3 +1,0 @@
-{'C': [1.0, 1.0, 1.0, 1.0, 1.0], 'fold_logloss': [0.5815228672413506, 0.5569769785577504, 0.5358714788902512, 0.6180563448781389, 0.557205021922605], 'test_error': 0.5699265382980192}
-outer fits: 5 time 0.1s
-P09: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

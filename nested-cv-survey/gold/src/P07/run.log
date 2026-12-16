@@ -1,3 +1,0 @@
-{'selected': ['trees', 'trees', 'trees', 'trees', 'trees'], 'nested_error': 0.1964215287306103, 'learner_error': {'ridge': 0.5054727259379719, 'trees': 0.1964215287306103, 'krr': 0.4717771472913788}}
-{'Ridge': 10, 'ExtraTreesRegressor': 10, 'KernelRidge': 10} time 0.4s
-P07: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

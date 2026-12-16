@@ -8,28 +8,15 @@ __pycache__/
 .Rhistory
 .Rproj.user/
 
-# Reader request files: large, and rebuilt exactly by `reader/read.py build`
-# (the manifest.json of each run records the settings and the rubric's checksum).
-requests.jsonl
-
-# Survey store: fetched code of the units (large; rebuilt by survey/retrieve.py from the SHAs in the log)
-/nested-cv-survey/store/
-
 # Simulation environment (rebuilt with uv; see sims/README.md)
 /sims/.venv/
 
 # Per-dataset simulation results (a cache; sims/record/ holds the combined record)
 /sims/results/
 
-# Survey data: reads, gold reads, the arXiv category frame and the search logs.
-# Kept on disk, not in git. Files under these paths that git tracked before
-# stay tracked.
-/nested-cv-survey/reads/
-/nested-cv-survey/gold/reads/
-/nested-cv-survey/frame/arxiv_categories.parquet
-/nested-cv-survey/frame/arxiv_categories_source.json
-/nested-cv-survey/search_log.csv
-/nested-cv-survey/oversize.csv
+# The nested-CV survey left git in December 2026 (its code is in the history).
+# Its data stays on disk only.
+/nested-cv-survey/
 
 # Output of the note's simulation: the combined record, figures, tables and logs
 /sims/record/

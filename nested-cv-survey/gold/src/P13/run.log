@@ -1,3 +1,0 @@
-{'estimate': np.float64(0.29652441520741973), 'ci': (np.float64(0.17970911990139588), np.float64(0.4133397105134436))} files: 30
-outer fits: 5 time 0.1s
-P13: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

@@ -1,9 +1,0 @@
-  fold partner best_round       mse
-1    1       2         42 1.2788064
-2    2       1         28 1.4967605
-3    3       4         61 1.2616698
-4    4       3         36 0.8304397
-5    5       6         97 1.4099429
-6    6       5         45 1.5993396
-training sizes: 400 400 400  inner fits: 3  expected: 3 
-PASS

@@ -1,9 +1,0 @@
-Tracing function "glmnet" in package "namespace:glmnet"
-[1] "glmnet"
-Tracing function "glmnet" in package "glmnet"
-[1] "glmnet"
-      rmse     se_mse 
-1.00834836 0.06194389 
-inner fits: 60  final refits: 5 
-expected: 60 observed: 60 
-PASS

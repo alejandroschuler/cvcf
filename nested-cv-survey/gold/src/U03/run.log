@@ -1,4 +1,0 @@
-AUC per outer block: [0.913 0.954 0.976 0.949 0.941]
-mean AUC: 0.947
-total fits 65 inner fits 60
-observed 60 expected 60 PASS

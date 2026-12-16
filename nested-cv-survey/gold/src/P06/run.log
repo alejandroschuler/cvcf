@@ -1,3 +1,0 @@
-{'att': np.float64(1.0046329613201668), 'se': np.float64(0.11540204011939163), 'depths': [3, 3, 3, 3, 3]}
-outer fits: 5 time 0.7s
-P06: K=5 L=3 expected_inner_fits=30 observed_inner_fits=30 passed=True

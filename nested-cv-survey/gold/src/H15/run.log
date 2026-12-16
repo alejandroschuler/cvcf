@@ -1,3 +1,0 @@
-{'ridge': np.float64(0.0), 'forest': np.float64(0.0), 'knn': np.float64(1.475)}
-stacked test MSE: 0.538
-ran without error PASS

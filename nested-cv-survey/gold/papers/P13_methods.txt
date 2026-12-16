@@ -1,3 +1,0 @@
-4.1 Uncertainty of the cross-validated error
-
-A naive confidence interval for the cross-validated error treats the K fold errors as independent and is too narrow. We therefore estimate the mean squared error of the cross-validation estimate with a nested scheme, in which the inner loop holds out two folds at a time, and we widen the interval accordingly. The number of neighbours of the k-nearest-neighbour regression is chosen inside each outer split by minimizing the inner cross-validated error over a grid of three values. We use 200 repetitions of the random split, and we report the average interval width relative to the naive interval.

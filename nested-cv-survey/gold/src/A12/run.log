@@ -1,4 +1,0 @@
-RMSE: 0.554  best iterations: 159 183 137 94 108 153 
-xgb.train calls: 6  with early-stopping holdout: 6 
-expected: 6 observed: 6 
-PASS

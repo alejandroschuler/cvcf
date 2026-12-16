@@ -1,3 +1,0 @@
-2.4 Prediction model
-
-The elastic net mixing parameter was tuned by cross-validation within each training split (candidate values 0, 0.5 and 1), and the out-of-fold prediction error was averaged over the outer folds. We report the mean squared error and its standard error across folds. All analyses used R 4.3 and the glmnet package.
