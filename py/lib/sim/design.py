@@ -81,6 +81,8 @@ RUNS = 100_000
 DESIGNS = {
     "base": dict(n=200, V=5, m=2, splits={"steiner": 5, "rerandomized": 3}, learners=["full", "stable"]),
     "steiner13": dict(n=200, V=13, m=4, splits={"steiner": 1, "rerandomized": 1}, learners=["full"]),
+    # aligned CV, the system S(2, 2, 13), with V' = 12 inner folds
+    "aligned13": dict(n=200, V=13, m=2, splits={"steiner": 1, "rerandomized": 1}, learners=["full"]),
     "n2000": dict(n=2000, V=5, m=2, splits={"steiner": 1, "rerandomized": 1}, learners=["full"]),
 }
 
@@ -88,7 +90,7 @@ DESIGNS = {
 def run_dataset(design, rep, sine=SINE):
     """All splits of one dataset of `design`. Returns one dict per (scheme, split, learners).
 
-    The data seed depends on n and rep only, so the base and steiner13 designs
+    The data seed depends on n and rep only, so the designs with n = 200
     share their datasets.
     """
     d = DESIGNS[design]

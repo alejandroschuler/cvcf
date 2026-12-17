@@ -22,6 +22,7 @@ ONE = {"steiner": 1, "rerandomized": 1}
 CONDITIONS = {
     "base": ("base", "full", ONE),
     "steiner": ("steiner13", "full", ONE),
+    "folds": ("aligned13", "full", ONE),
     "large": ("n2000", "full", ONE),
     "stable": ("base", "stable", ONE),
     "repetition": ("base", "full", {"steiner": 4, "rerandomized": 3}),

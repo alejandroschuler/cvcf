@@ -22,7 +22,7 @@ print(t.round(2).to_string(index=False))
 tt = runtime.table(df)
 print(tt.round(2).to_string(index=False))
 
-COND = {"base": "Base", "steiner": "Steiner", "large": "Large", "stable": "Stable", "repetition": "Repetition"}
+COND = {"base": "Base", "steiner": "Steiner", "folds": "Folds", "large": "Large", "stable": "Stable", "repetition": "Repetition"}
 AIM = {"err": "Err", "ate": "Ate", "cvmse": "Mse"}
 # Adding 0.0 turns a negative zero after rounding into a positive one, so a
 # cell such as -0.03 prints as 0.0 and not as -0.0.
