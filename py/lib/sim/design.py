@@ -5,7 +5,12 @@ k draws one outer partition, shared by the Steiner and the rerandomized
 schemes, and each scheme then draws its inner folds. Split 0 is the run of
 the design; the later splits of the base design are the extra repetitions of
 the equal-compute comparison.
+
+Each library of learners is fit on its own, and each row records the CPU time
+of its split: drawing the folds, the nested fits and the three estimates.
 """
+import time
+
 import numpy as np
 
 from .folds import make_split
@@ -46,18 +51,25 @@ LOGIT_C = list(np.logspace(-3, 3, 7))
 PI_TREE_D = [1, 2, 3, 4]
 PI_TRUNC = 0.025
 
-# Outcome regression of Y on (X, A). OLS is fit only for aim (c) with stable learners.
-MU_LIB = Library([Ridge(RIDGE_L), Ridge([0.0], name="ols"), Tree(TREE_D)])
-PI_LIB = Library([Logistic(LOGIT_C, trunc=PI_TRUNC), Tree(PI_TREE_D, prob=True, trunc=PI_TRUNC)])
+# Outcome regression of Y on (X, A), and the propensity score. Each set of
+# learners has its own libraries, so the time of a run counts only its own fits.
+# OLS is fit only for aim (c) with stable learners.
+MU_FULL = Library([Ridge(RIDGE_L), Tree(TREE_D)])
+MU_STABLE = Library([Ridge(RIDGE_L), Ridge([0.0], name="ols")])
+PI_FULL = Library([Logistic(LOGIT_C, trunc=PI_TRUNC), Tree(PI_TREE_D, prob=True, trunc=PI_TRUNC)])
+PI_STABLE = Library([Logistic(LOGIT_C, trunc=PI_TRUNC)])
 
 LEARNERS = {
-    # name: (outcome columns to tune over, propensity columns to tune over, fixed column of aim c)
-    "full": (np.concatenate([MU_LIB.cols("ridge"), MU_LIB.cols("tree")]),
-             np.arange(len(PI_LIB.grid)), MU_LIB.col("tree(depth=2)")),
-    "stable": (MU_LIB.cols("ridge"), PI_LIB.cols("logit"), MU_LIB.col("ols(lam=0)")),
+    # name: (outcome library, propensity library, outcome columns to tune over, fixed column of aim c)
+    # The propensity score is tuned over every column of its library.
+    "full": (MU_FULL, PI_FULL, np.arange(len(MU_FULL.grid)), MU_FULL.col("tree(depth=2)")),
+    "stable": (MU_STABLE, PI_STABLE, MU_STABLE.cols("ridge"), MU_STABLE.col("ols(lam=0)")),
 }
-TREE_COLS = set(MU_LIB.cols("tree").tolist())
-PI_TREE_COLS = set(PI_LIB.cols("tree").tolist())
+
+
+def tree_share(lib, chosen):
+    """The share of the chosen columns of `lib` that are trees."""
+    return np.mean([lib.grid[c].startswith("tree") for c in chosen])
 
 # ---------------------------------------------------------------- designs
 # Runs (datasets) of each design. A pilot of 2000 runs put the Monte Carlo
@@ -88,18 +100,22 @@ def run_dataset(design, rep, sine=SINE):
     rows = []
     for scheme, n_splits in d["splits"].items():
         for k in range(n_splits):
-            split = make_split(n, V, m, scheme, np.random.default_rng([n, rep, V, m, k]))
-            mu = nested_fits(split, Z, Y, MU_LIB, views)
-            pi = nested_fits(split, X, Af, PI_LIB, [X])
             for name in d["learners"]:
-                cols_mu, cols_pi, g = LEARNERS[name]
+                mu_lib, pi_lib, cols_mu, g = LEARNERS[name]
+                t0 = time.process_time()
+                # Seeded by the split alone, so every set of learners gets the same folds.
+                split = make_split(n, V, m, scheme, np.random.default_rng([n, rep, V, m, k]))
+                mu = nested_fits(split, Z, Y, mu_lib, views)
+                pi = nested_fits(split, X, Af, pi_lib, [X])
                 err, chosen = tuned_error(mu, Y, cols_mu)
-                ate, chosen_pi = aipw(mu, pi, A, Y, cols_mu, cols_pi)
+                ate, chosen_pi = aipw(mu, pi, A, Y, cols_mu, np.arange(len(pi_lib.grid)))
+                cvmse = cv_mse(mu, Y, g)
+                cpu = time.process_time() - t0
                 rows.append(dict(
                     design=design, rep=rep, scheme=scheme, split=k, learners=name,
-                    err=err, ate=ate, cvmse=cv_mse(mu, Y, g),
-                    tree_share=np.mean([c in TREE_COLS for c in chosen]),
-                    pi_tree_share=np.mean([c in PI_TREE_COLS for c in chosen_pi]),
+                    err=err, ate=ate, cvmse=cvmse, cpu_time=cpu,
+                    tree_share=tree_share(mu_lib, chosen),
+                    pi_tree_share=tree_share(pi_lib, chosen_pi),
                 ))
     return rows
 

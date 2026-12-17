@@ -2,8 +2,8 @@
 
 `nested_fits` fits every inner and outer training set of a split, each
 distinct Steiner block once, and predicts at every setting of the learner's
-grid. The statistics then read columns of those predictions, so the full and
-the stable libraries share one set of fits.
+grid. The statistics then read columns of those predictions, so the three aims
+share one set of fits.
 
 Each estimate is the mean over outer folds of a per-fold estimate, as in the
 nested CV estimator (`eq:psihat`), which matters when the outer folds have

@@ -147,7 +147,7 @@ rule artefacts_tex:
 # Steiner and rerandomized nested CV in simulation: the simulation subsection
 # of the section on whether Steiner CV is free, whose DGP is `eq:sim-dgp`.
 # Fills the results table `tab:sim`: one row per condition, one column per
-# aim of `tab:apps`. The base design also gives the rows with stable learners
+# aim of `tab:apps`, and one column of CPU time. The base design also gives the rows with stable learners
 # and with equal compute; steiner13 gives the larger Steiner system, and n2000
 # the larger sample.
 
