@@ -13,23 +13,34 @@ from sim.design import EFFECT
 AIMS = ["err", "ate", "cvmse"]
 TRUTH = {"ate": EFFECT}
 
+ONE = {"steiner": 1, "rerandomized": 1}
+
 # The rows of the comparison, in the order of the results table (`tab:sim`):
-# key -> (design, learners, average over all splits of each dataset)
+# key -> (design, learners, number of splits of each dataset that each scheme averages)
+# The base design stores five Steiner splits of each dataset, and the
+# repetition row averages the first four of them.
 CONDITIONS = {
-    "base": ("base", "full", False),
-    "steiner": ("steiner13", "full", False),
-    "large": ("n2000", "full", False),
-    "stable": ("base", "stable", False),
-    "compute": ("base", "full", True),
+    "base": ("base", "full", ONE),
+    "steiner": ("steiner13", "full", ONE),
+    "large": ("n2000", "full", ONE),
+    "stable": ("base", "stable", ONE),
+    "repetition": ("base", "full", {"steiner": 4, "rerandomized": 3}),
 }
+
+
+def condition_rows(df, condition):
+    """The rows of the condition: its design and learners, and the first splits of each scheme."""
+    design, learners, splits = CONDITIONS[condition]
+    sub = df[(df.design == design) & (df.learners == learners)]
+    sub = sub[sub.split < sub.scheme.map(splits)]
+    count = sub.groupby(["rep", "scheme"]).size().unstack("scheme")
+    assert all((count[s] == k).all() for s, k in splits.items()), f"{condition}: a run lacks splits {splits}"
+    return sub
 
 
 def estimates(df, condition):
     """One row per run, with columns (aim, scheme): the estimate of the condition."""
-    design, learners, average = CONDITIONS[condition]
-    sub = df[(df.design == design) & (df.learners == learners)]
-    if not average:
-        sub = sub[sub.split == 0]
+    sub = condition_rows(df, condition)
     return sub.groupby(["rep", "scheme"])[AIMS].mean().unstack("scheme")
 
 

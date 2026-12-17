@@ -7,15 +7,12 @@ every split of the dataset that the condition uses.
 import numpy as np
 import pandas as pd
 
-from .relmse import CONDITIONS
+from .relmse import CONDITIONS, condition_rows
 
 
 def times(df, condition):
     """One row per run, one column per scheme: the CPU time of the run, summed over its splits."""
-    design, learners, average = CONDITIONS[condition]
-    sub = df[(df.design == design) & (df.learners == learners)]
-    if not average:
-        sub = sub[sub.split == 0]
+    sub = condition_rows(df, condition)
     return sub.groupby(["rep", "scheme"]).cpu_time.sum().unstack("scheme")
 
 

@@ -148,7 +148,7 @@ rule artefacts_tex:
 # of the section on whether Steiner CV is free, whose DGP is `eq:sim-dgp`.
 # Fills the results table `tab:sim`: one row per condition, one column per
 # aim of `tab:apps`, and one column of CPU time. The base design also gives the rows with stable learners
-# and with equal compute; steiner13 gives the larger Steiner system, and n2000
+# and with repetition; steiner13 gives the larger Steiner system, and n2000
 # the larger sample.
 
 STEINER_DESIGNS = ["base", "steiner13", "n2000"]
